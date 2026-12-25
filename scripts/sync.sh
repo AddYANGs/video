@@ -9,6 +9,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
+# 默认不交互等待凭据；如未登录，直接报错提示（先 gh auth login）
+export GIT_TERMINAL_PROMPT="${GIT_TERMINAL_PROMPT:-0}"
+
 cmd="${1:-status}"
 branch="$(git rev-parse --abbrev-ref HEAD)"
 
