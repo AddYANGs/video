@@ -35,8 +35,9 @@
 8. [07-MVP落地计划](docs/07-MVP落地计划.md) — 3–4 周从零到第一条样片的执行清单
 9. [08-风险与合规](docs/08-风险与合规.md) — AI 标识、平台治理、版权/字体/BGM/事实风险
 10. [09-待决策问题](docs/09-待决策问题.md) — 需要你拍板的 8 个问题（附默认建议）
-11. [research/sources.md](research/sources.md) — 全部来源链接与访问日期
-12. [research/source-shared-chat-transcript.md](research/source-shared-chat-transcript.md) — 原对话正文存档（未经核实的原始材料）
+11. [10-主AI与子AI协作](docs/10-主AI与子AI协作.md) — “一个主 AI 控制不同子 AI”具体怎么实施：四种模式、任务包、状态机、权限与成本
+12. [research/sources.md](research/sources.md) — 全部来源链接与访问日期
+13. [research/source-shared-chat-transcript.md](research/source-shared-chat-transcript.md) — 原对话正文存档（未经核实的原始材料）
 
 配套文件：
 
