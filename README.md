@@ -36,8 +36,9 @@
 9. [08-风险与合规](docs/08-风险与合规.md) — AI 标识、平台治理、版权/字体/BGM/事实风险
 10. [09-待决策问题](docs/09-待决策问题.md) — 需要你拍板的 8 个问题（附默认建议）
 11. [10-主AI与子AI协作](docs/10-主AI与子AI协作.md) — “一个主 AI 控制不同子 AI”具体怎么实施：四种模式、任务包、状态机、权限与成本
-12. [research/sources.md](research/sources.md) — 全部来源链接与访问日期
-13. [research/source-shared-chat-transcript.md](research/source-shared-chat-transcript.md) — 原对话正文存档（未经核实的原始材料）
+12. [11-执行细节问答](docs/11-执行细节问答.md) — 网络素材、声音克隆、HyperFrames 画质、音乐配乐、手工→自动化与 Orca 协同
+13. [research/sources.md](research/sources.md) — 全部来源链接与访问日期
+14. [research/source-shared-chat-transcript.md](research/source-shared-chat-transcript.md) — 原对话正文存档（未经核实的原始材料）
 
 配套文件：
 
