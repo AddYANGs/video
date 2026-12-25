@@ -1,0 +1,19 @@
+{
+  "claims": [
+    {
+      "claim_id": "C-1",
+      "segment_id": "s1",
+      "claim": "示例占位：1969 年伍德斯托克音乐节吸引数十万观众（数字/表述待核查）",
+      "quote": "示例占位引文，请替换为真实来源中的原句",
+      "source_url": "https://example.com/placeholder-source",
+      "source_title": "示例来源（占位，待替换）",
+      "published_at": "2026-01-01",
+      "accessed_at": "2026-12-25",
+      "snapshot_path": "sources/placeholder.html",
+      "source_type": "other",
+      "confidence": "low",
+      "verified_by": "pending",
+      "notes": "仅用于演示 schema；正式制作必须替换为可核查来源"
+    }
+  ]
+}

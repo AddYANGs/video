@@ -1,0 +1,168 @@
+{
+  "episode_id": "2026-001",
+  "title": "音乐节是怎么诞生的（30 秒 Teaser 结构示例）",
+  "slug": "music-festival-origins-teaser",
+  "platform": "bilibili",
+  "aspect_ratio": "16:9",
+  "resolution": "1920x1080",
+  "fps": 30,
+  "target_duration_sec": 30,
+  "language": "zh-CN",
+  "style_bible_version": "0.1.0",
+  "voice": {
+    "provider": "seed-tts-3.0",
+    "voice_id": "REPLACE_WITH_VOICE_ID",
+    "speed": 1.05,
+    "clone_authorized": false,
+    "tags_policy": "主基调 deadpan；仅在反转句加 [sarcastic]，停顿用 pause_after_ms"
+  },
+  "claims_file": "claims.json",
+  "claims": [
+    {
+      "claim_id": "C-1",
+      "segment_id": "s1",
+      "claim": "示例占位：1969 年伍德斯托克音乐节吸引数十万观众（数字/表述待核查）",
+      "quote": "示例占位引文，请替换为真实来源中的原句",
+      "source_url": "https://example.com/placeholder-source",
+      "source_title": "示例来源（占位，待替换）",
+      "published_at": "2026-01-01",
+      "accessed_at": "2026-12-25",
+      "snapshot_path": "sources/placeholder.html",
+      "source_type": "other",
+      "confidence": "low",
+      "verified_by": "pending",
+      "notes": "仅用于演示 schema；正式制作必须替换为可核查来源"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "A-BGM-001",
+      "type": "audio",
+      "source": "licensed",
+      "license": "示例：待填写具体商用授权/订阅",
+      "path": "assets/audio/placeholder-bgm.mp3",
+      "attribution": "示例占位",
+      "notes": "正式制作时替换为已购/已授权 BGM，并保留购买凭证"
+    }
+  ],
+  "segments": [
+    {
+      "segment_id": "s1",
+      "anchor": "[[s1]]",
+      "role": "hook",
+      "narration": "1969 年，一个农场里挤进了几十万人。没有安检，没有厕所，后来连门票都不收了。",
+      "tts": {
+        "text": "一九六九年，一个农场里挤进了几十万人。没有安检，没有厕所，后来连门票都不收了。",
+        "tags": ["[deadpan]"],
+        "pause_after_ms": 300
+      },
+      "visual": {
+        "component": "TitleSmash",
+        "component_version": "1.0.0",
+        "props": {
+          "kicker": "1969 / WOODSTOCK",
+          "text": "几十万人，涌进一个农场",
+          "accent": "red",
+          "align": "left"
+        },
+        "motion": "slam_in",
+        "sfx": ["stamp"],
+        "fact_refs": ["C-1"],
+        "asset_refs": ["A-BGM-001"],
+        "notes": "钩子：先给反常识事实，再接问题"
+      },
+      "humor_beat": "none",
+      "review_flags": ["fact_check"]
+    },
+    {
+      "segment_id": "s2",
+      "anchor": "[[s2]]",
+      "role": "context",
+      "narration": "这就是伍德斯托克。后来它被包装成“爱与和平”的乌托邦。",
+      "tts": {
+        "text": "这就是伍德斯托克。后来它被包装成，爱与和平的乌托邦。",
+        "tags": ["[deadpan]"],
+        "pause_after_ms": 200
+      },
+      "visual": {
+        "component": "QuoteCard",
+        "component_version": "1.0.0",
+        "props": {
+          "quote": "Three Days of Peace and Music",
+          "author": "Woodstock 海报",
+          "source": "1969",
+          "accent": "blue"
+        },
+        "motion": "fade_up",
+        "sfx": ["paper"],
+        "fact_refs": ["C-1"],
+        "asset_refs": ["A-BGM-001"],
+        "notes": "一本正经地呈现被包装后的叙事"
+      },
+      "humor_beat": "deadpan",
+      "review_flags": ["fact_check"]
+    },
+    {
+      "segment_id": "s3",
+      "anchor": "[[s3]]",
+      "role": "turn",
+      "narration": "但你要以为音乐节一直这么理想主义，就太天真了。",
+      "tts": {
+        "text": "但你要以为，音乐节一直这么理想主义，就太天真了。",
+        "tags": ["[sarcastic]"],
+        "pause_after_ms": 400
+      },
+      "visual": {
+        "component": "Stamp",
+        "component_version": "1.0.0",
+        "props": {
+          "label": "天真",
+          "color": "red",
+          "rotate_deg": -8
+        },
+        "motion": "stamp_in",
+        "sfx": ["stamp"],
+        "fact_refs": [],
+        "asset_refs": ["A-BGM-001"],
+        "notes": "反转；盖章/冷场"
+      },
+      "humor_beat": "stamp",
+      "review_flags": ["humor"]
+    },
+    {
+      "segment_id": "s4",
+      "anchor": "[[s4]]",
+      "role": "outro",
+      "narration": "那音乐节到底是怎么变成今天这样的？",
+      "tts": {
+        "text": "那音乐节，到底是怎么变成今天这样的？",
+        "tags": ["[deadpan]"],
+        "pause_after_ms": 300
+      },
+      "visual": {
+        "component": "EndCard",
+        "component_version": "1.0.0",
+        "props": {
+          "title": "下期：音乐节是怎么诞生的",
+          "next": "关注不迷路",
+          "accent": "yellow"
+        },
+        "motion": "fade_in",
+        "sfx": ["notification"],
+        "fact_refs": [],
+        "asset_refs": ["A-BGM-001"],
+        "notes": "留钩子；引导关注"
+      },
+      "humor_beat": "none",
+      "review_flags": []
+    }
+  ],
+  "publish": {
+    "ai_label": "含有AI生成内容",
+    "title_options": ["音乐节是怎么诞生的：从乌托邦到一门生意"],
+    "cover_text": "音乐节是怎么诞生的",
+    "description": "示例占位简介；正式发布时附参考资料与制作说明。",
+    "tags": ["科普", "音乐节", "商业史"],
+    "references": ["https://example.com/placeholder-source"]
+  }
+}

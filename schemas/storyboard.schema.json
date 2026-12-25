@@ -1,0 +1,314 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.local/schemas/storyboard.schema.json",
+  "title": "AI Code-Video Episode Storyboard",
+  "description": "Renderer-agnostic storyboard contract. One anchor = one spoken sentence/beat. Components must exist in components/catalog.json. The renderer (HyperFrames/Remotion/Manim) resolves anchors against anchor_table.json at runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "episode_id",
+    "title",
+    "platform",
+    "aspect_ratio",
+    "resolution",
+    "fps",
+    "language",
+    "style_bible_version",
+    "voice",
+    "segments",
+    "publish"
+  ],
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "description": "Episode identifier, e.g. 2026-001",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "description": "Folder/URL friendly slug"
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["bilibili", "douyin", "xiaohongshu", "wechat_channels", "other"]
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": ["16:9", "9:16", "1:1", "other"]
+    },
+    "resolution": {
+      "type": "string",
+      "pattern": "^[0-9]{3,4}x[0-9]{3,4}$",
+      "examples": ["1920x1080", "1080x1920"]
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 12,
+      "maximum": 120
+    },
+    "target_duration_sec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "language": {
+      "type": "string",
+      "default": "zh-CN"
+    },
+    "style_bible_version": {
+      "type": "string",
+      "description": "Version of the style bible used for this episode, e.g. 0.1.0"
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "voice_id"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["seed-tts-3.0", "gpt-audio-1.5", "other"]
+        },
+        "voice_id": {
+          "type": "string"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2.0,
+          "default": 1.0
+        },
+        "clone_authorized": {
+          "type": "boolean",
+          "description": "Must be true if voice cloning is used; keep authorization record."
+        },
+        "tags_policy": {
+          "type": "string"
+        }
+      }
+    },
+    "claims_file": {
+      "type": "string",
+      "description": "Relative path to claims.json"
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/claim" }
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/asset" }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/segment" }
+    },
+    "publish": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ai_label"],
+      "properties": {
+        "ai_label": {
+          "type": "string",
+          "enum": ["含有AI生成内容"],
+          "description": "Mandatory short-video label (2026 platform rules). Add other labels if applicable."
+        },
+        "extra_labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["含有虚构演绎内容", "含有营销信息", "内容为转载", "内容为个人观点", "无需标注"]
+          }
+        },
+        "title_options": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "cover_text": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "description": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "references": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "layout_defect_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "audio_lufs": { "type": "number" },
+        "issues": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "model_calls": { "type": "integer", "minimum": 0 },
+        "cost_usd": { "type": "number", "minimum": 0 },
+        "cost_cny": { "type": "number", "minimum": 0 },
+        "human_minutes": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "definitions": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim_id", "claim", "source_url", "verified_by"],
+      "properties": {
+        "claim_id": { "type": "string", "pattern": "^C-[0-9]+$" },
+        "segment_id": { "type": "string" },
+        "claim": { "type": "string" },
+        "quote": { "type": "string" },
+        "source_url": { "type": "string", "format": "uri" },
+        "source_title": { "type": "string" },
+        "published_at": { "type": "string" },
+        "accessed_at": { "type": "string" },
+        "snapshot_path": { "type": "string" },
+        "source_type": {
+          "type": "string",
+          "enum": ["official", "paper", "book", "news", "encyclopedia", "interview", "other"]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "verified_by": {
+          "type": "string",
+          "enum": ["human", "agent", "pending"]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "type", "source", "license", "path"],
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^A-[A-Za-z0-9._-]+$" },
+        "type": { "type": "string", "enum": ["image", "video", "audio", "font", "svg", "other"] },
+        "source": { "type": "string", "enum": ["original", "licensed", "public_domain", "cc", "ai", "other"] },
+        "license": { "type": "string", "minLength": 1 },
+        "license_url": { "type": "string" },
+        "path": { "type": "string" },
+        "attribution": { "type": "string" },
+        "prompt_or_model": { "type": "string", "description": "For AI-generated assets only" },
+        "notes": { "type": "string" }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segment_id",
+        "anchor",
+        "role",
+        "narration",
+        "visual"
+      ],
+      "properties": {
+        "segment_id": {
+          "type": "string",
+          "pattern": "^s[0-9]+$"
+        },
+        "anchor": {
+          "type": "string",
+          "pattern": "^\\[\\[[A-Za-z0-9_:.-]+\\]\\]$",
+          "description": "Symbolic sentence anchor, e.g. [[s1]]; resolved at runtime via anchor_table.json"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["hook", "context", "evidence", "mechanism", "joke", "turn", "checklist", "outro"]
+        },
+        "narration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": { "type": "string" },
+            "tags": { "type": "array", "items": { "type": "string" } },
+            "pause_after_ms": { "type": "integer", "minimum": 0, "maximum": 5000 },
+            "speed": { "type": "number" },
+            "notes": { "type": "string" }
+          }
+        },
+        "visual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["component", "component_version"],
+          "properties": {
+            "component": {
+              "type": "string",
+              "description": "Must exist in components/catalog.json"
+            },
+            "component_version": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "props": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "motion": {
+              "type": "string",
+              "description": "Motion preset name from style bible, not hand-written code"
+            },
+            "sfx": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "fact_refs": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^C-[0-9]+$" }
+            },
+            "asset_refs": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "notes": { "type": "string" },
+            "gap": {
+              "type": "boolean",
+              "description": "True when no approved component fits; requires human decision, not free-form invention."
+            }
+          }
+        },
+        "humor_beat": {
+          "type": "string",
+          "enum": ["deadpan", "reversal", "absurd_analogy", "callback", "stamp", "pause", "self_deprecation", "none"]
+        },
+        "duration_sec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "review_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["fact_check", "sensitive", "platform_risk", "timing", "visual", "humor", "copyright", "unsure"]
+          }
+        }
+      }
+    }
+  }
+}

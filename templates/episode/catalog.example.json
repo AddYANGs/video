@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "id": "TitleSmash",
+      "version": "1.0.0",
+      "status": "approved",
+      "description": "片头/章节大标题砸入",
+      "use_cases": ["hook", "chapter", "title"],
+      "props_schema": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "kicker": { "type": "string" },
+          "text": { "type": "string" },
+          "accent": { "type": "string" },
+          "align": { "type": "string" }
+        }
+      },
+      "preview": "previews/title-smash.mp4",
+      "license": "internal"
+    },
+    {
+      "id": "QuoteCard",
+      "version": "1.0.0",
+      "status": "approved",
+      "description": "引用/文献/海报卡片",
+      "use_cases": ["quote", "fact", "context"],
+      "props_schema": {
+        "type": "object",
+        "required": ["quote"],
+        "properties": {
+          "quote": { "type": "string" },
+          "author": { "type": "string" },
+          "source": { "type": "string" },
+          "accent": { "type": "string" }
+        }
+      },
+      "preview": "previews/quote-card.mp4",
+      "license": "internal"
+    },
+    {
+      "id": "Stamp",
+      "version": "1.0.0",
+      "status": "approved",
+      "description": "盖章/判定/冷幽默",
+      "use_cases": ["stamp", "turn", "conclusion"],
+      "props_schema": {
+        "type": "object",
+        "required": ["label"],
+        "properties": {
+          "label": { "type": "string" },
+          "color": { "type": "string" },
+          "rotate_deg": { "type": "number" }
+        }
+      },
+      "preview": "previews/stamp.mp4",
+      "license": "internal"
+    },
+    {
+      "id": "EndCard",
+      "version": "1.0.0",
+      "status": "approved",
+      "description": "结尾/下期预告/关注",
+      "use_cases": ["outro"],
+      "props_schema": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "title": { "type": "string" },
+          "next": { "type": "string" },
+          "accent": { "type": "string" }
+        }
+      },
+      "preview": "previews/end-card.mp4",
+      "license": "internal"
+    }
+  ]
+}

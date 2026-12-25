@@ -1,0 +1,13 @@
+{
+  "assets": [
+    {
+      "asset_id": "A-BGM-001",
+      "type": "audio",
+      "source": "licensed",
+      "license": "示例：待填写具体商用授权/订阅",
+      "path": "assets/audio/placeholder-bgm.mp3",
+      "attribution": "示例占位",
+      "notes": "正式制作时替换为已购/已授权 BGM，并保留购买凭证"
+    }
+  ]
+}
