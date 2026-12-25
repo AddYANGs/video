@@ -1,0 +1,23 @@
+# Secrets / local config
+.env
+.env.*
+*.key
+*.pem
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# Render outputs / temp (keep source and small assets tracked)
+episodes/*/out/
+episodes/*/project/out/
+*.tmp

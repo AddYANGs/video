@@ -34,6 +34,8 @@
 - `schemas/storyboard.schema.json`：分镜契约
 - `scripts/cost_model.py`：成本估算
 - `scripts/validate_storyboard.py`：分镜校验
+- `scripts/sync.sh`：关键节点 pull / push 辅助脚本
+- `.gitignore`：忽略密钥、依赖、渲染输出等
 - `templates/episode/`：单期目录约定与示例
 - `components/`、`style-bible/`、`episodes/`：待建
 
@@ -49,6 +51,7 @@
 8. **上下文/成本**：固定前缀、增量编辑、epoch 压缩（每 4 轮、保留最近 2 轮）；单次请求 <272K；非实时用 Batch/DeepSeek；记录 Token/费用。
 9. **合规**：字体只用 OFL 白名单；BGM/图片/音效有许可台账；发布必选“含有AI生成内容”；不做低质量产/虚假体验。
 10. **交付**：每次交付写清改了什么、验证了什么、还剩什么风险；不要只说“完成了”。
+11. **Git 同步按关键节点**：开工前先 `pull --rebase`；只在关键里程碑完成后 `commit + push`，不要每句修改/每次试错都提交；冲突时停下来报告，不强制覆盖。
 
 ## 6. 环境现状（2026-12-25）
 
@@ -63,3 +66,50 @@
 2. 先跑通 HyperFrames 最小闭环（环境 smoke test）；
 3. 做 30 秒 Teaser；
 4. 再扩展为 3–5 分钟 Golden Sample。
+
+## 8. Git 同步规则（关键节点）
+
+### 开工前（每次换机器/新会话）
+
+```bash
+./scripts/sync.sh pull
+```
+
+- 先拉取远程最新内容；如果有未提交改动，先判断/处理，不要直接覆盖；
+- 同一时间尽量只在一台机器上编辑同一个仓库；换机器前先 `push`，换机器后先 `pull`。
+
+### 只在关键节点提交并推送
+
+符合以下任一节点时，才 `commit + push`：
+
+1. **选题确定**：`brief.json` / 选题角度定稿；
+2. **事实台账 + 脚本定稿**：`claims.json` / `script.md` / `script.json` 通过人工闸门 2；
+3. **分镜/组件契约定稿**：`storyboard.json` 定稿，或 `components/catalog.json` 有新增/废弃组件；
+4. **30 秒 Teaser 或成片通过人工审查**：渲染版本确定（大视频文件不入库，只提交代码/工程/元数据）；
+5. **流程/规范/脚本规则变更**：`AGENTS.md`、`style-bible/`、`scripts/` 等发生结构性改动。
+
+以下情况**不要**提交/推送：
+
+- 单句文案修改、试错、自动修复循环中间态；
+- 渲染临时文件、缓存、`node_modules/`、大视频/音频文件（除非用户明确要求归档）；
+- 还没有通过人工闸门的半成品（可以保留在工作区）。
+
+### 用法
+
+```bash
+# 查看状态
+./scripts/sync.sh status
+
+# 开工前拉取（rebase）
+./scripts/sync.sh pull
+
+# 关键节点提交并推送
+./scripts/sync.sh push "episode 2026-001: lock script"
+```
+
+### 提交前检查
+
+- `git status` 里没有 `.env`、API key、token、私人素材；
+- 没有把构建产物/大渲染文件加进来；
+- 提交信息写清楚改了哪个阶段/哪一期；
+- 如果远程有冲突：停下来报告，手工 `git pull --rebase` 解决；**不要 `git push --force`**。
