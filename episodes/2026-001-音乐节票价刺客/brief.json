@@ -1,0 +1,140 @@
+{
+  "episode_id": "2026-001",
+  "slug": "music-festival-from-peace-to-ticket-price",
+  "title": "音乐节是怎么从“爱与和平”变成“票价刺客”的？",
+  "status": "topic_locked",
+  "stage": "人工闸门 1（选题/角度）已通过",
+  "locked_at": "2026-12-25",
+  "locked_by": "user",
+  "language": "zh-CN",
+  "platform": {
+    "primary": "bilibili",
+    "aspect_ratio": "16:9",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "duration_target_sec": [210, 270],
+    "duration_label": "3:30–4:30",
+    "confirmation_status": "docs/09 默认建议，待用户最终确认"
+  },
+  "topic": {
+    "angle": "用 2026 年音乐节场次锐减约四成、部分票价高过演唱会的现实切入，回溯 1969 年伍德斯托克“三天和平与音乐”的乌托邦叙事，拆解音乐节如何演变成靠票务、赞助、分区/VIP、现场消费、周边和文旅补贴运转的生意，最后回到“你究竟在为什么买单、钱被谁赚走”。",
+    "core_question": "音乐节是怎么从“爱与和平”变成“票价刺客”的？",
+    "thesis": "音乐节从诞生起就带有商业属性；“爱与和平”是它最成功的叙事包装。今天的高票价、分区和周边经济，不是对乌托邦的背叛，而是这门生意在粉丝经济与文旅时代的一次升级。",
+    "hook": "2026 年，音乐节场次少了约四成；有些票价，甚至比演唱会还贵。",
+    "audience": "18–35 岁，对音乐节、演出和消费现象有体感，但不了解幕后商业机制的观众。",
+    "style": "冷静毒舌的档案员口吻；一本正经讲荒诞；吐槽指向机制、资本和行业，不攻击乐迷或群体。",
+    "why_this_topic": [
+      "熟悉感强：音乐节是年轻人高频讨论的消费和社交场景",
+      "可视化强：时间轴、地图、票价曲线、钱流图、票根、分区示意都适合代码动画",
+      "信息增量足：乌托邦叙事与商业机制的反差明显",
+      "来源相对充足、平台风险低：历史、票价和商业数据都有公开报道",
+      "有当下抓手：2026 年场次收缩、票价争议和周边经济是现成的新闻由头"
+    ],
+    "must_answer": [
+      "音乐节最早的形态是什么？伍德斯托克到底是怎么回事？",
+      "音乐节的收入有哪些：票务、赞助、摊位、周边、文旅补贴？",
+      "为什么 2026 年场次减少，票价却居高不下？",
+      "VIP 分区、安检和赞助商如何改变现场体验？",
+      "观众花的钱，最后流向了谁？",
+      "我们今天去音乐节，买的到底是音乐、社交，还是朋友圈素材？"
+    ],
+    "structure_outline": [
+      {
+        "act": "冷开场",
+        "goal": "用 2026 年场次减少约四成、票价高过演唱会的反差抛出问题",
+        "visual": "TitleSmash + 大字数据"
+      },
+      {
+        "act": "第一幕：起源",
+        "goal": "1969 年伍德斯托克、反文化与免费入场的传说，以及它本身的商业底色",
+        "visual": "Timeline / QuoteCard / 历史影像"
+      },
+      {
+        "act": "第二幕：机制",
+        "goal": "拆钱流：票务、赞助、分区/VIP、餐饮、周边、文旅补贴",
+        "visual": "FlowDiagram / DataCard / Comparison"
+      },
+      {
+        "act": "第三幕：转折",
+        "goal": "1999 与 2026：从乌托邦到产业化，场次收缩、阵容同质化、票价高企，谁受益谁买单",
+        "visual": "BarChart / 时间线 / 伪票根"
+      },
+      {
+        "act": "收束",
+        "goal": "用冷幽默总结或自检：你去音乐节到底为了什么",
+        "visual": "Checklist / Stamp"
+      },
+      {
+        "act": "结尾",
+        "goal": "回环 1969 与 2026，留下一个问题",
+        "visual": "EndCard"
+      }
+    ]
+  },
+  "specs": {
+    "voice": "Seed TTS 3.0 固定音色，speed 1.05–1.1，deadpan 为主",
+    "renderer": "HyperFrames 主、Remotion 备选（docs/09 默认建议，待确认）",
+    "models": "GPT-6.3 编导/QA + DeepSeek V4.1 Flash 工程执行（docs/09 默认建议，待确认）",
+    "teaser_target_sec": 30,
+    "golden_sample_target_sec": [210, 270]
+  },
+  "components": {
+    "approved_available": ["TitleSmash", "QuoteCard", "Stamp", "EndCard"],
+    "gaps_to_build_or_approve": [
+      "Timeline",
+      "DataCard",
+      "BarChart/LineChart",
+      "FlowDiagram",
+      "Comparison",
+      "MockTicket",
+      "VideoPlate",
+      "MapChart"
+    ],
+    "note": "按 AGENTS.md 第 4 条：只能在 approved 组件里选；缺口先报告，新组件需人工验收。"
+  },
+  "risks": [
+    "2026 年“场次减少约四成”来自媒体引述某主办方内部人士，属于单一信源口径，需第二来源交叉验证或标明“据媒体报道/业内人士估算”",
+    "“票价高过演唱会”需用具体票档对比并标明口径，避免以偏概全",
+    "伍德斯托克 1969 年人数有 40 万至 50 万的不同口径，旁白先用“几十万人”；免费入场需引用可靠史料",
+    "1999 年伍德斯托克事故（踩踏、性侵）如进正片，必须严肃处理，绝不拿伤亡开玩笑",
+    "不点名攻击具体音乐节、赞助商或乐迷群体；不伪造官方文件、票根或新闻截图",
+    "“户外付费团建”等表达是讽刺比喻，不当作事实"
+  ],
+  "research_leads": [
+    {
+      "topic": "2026 年音乐节场次减少约 40%、票价高过演唱会",
+      "source": "https://www.thepaper.cn/newsDetail_forward_32870495",
+      "note": "Tech星球/澎湃报道，2026-04-02；单一受访者口径，待交叉验证"
+    },
+    {
+      "topic": "音乐节票档案例",
+      "source": "https://m.cbndata.com/information/295156",
+      "note": "CBNData，2026-04-01；含泡泡岛福州东南站票档"
+    },
+    {
+      "topic": "音乐节票档案例",
+      "source": "https://m.pedaily.cn/news/562308",
+      "note": "投资界；含东莞超级草莓票档"
+    },
+    {
+      "topic": "伍德斯托克人数与免费入场",
+      "source": "https://www.cbc.ca/radio/q/blog/woodstock-at-50-fascinating-facts-about-the-weekend-that-defined-a-generation-1.5245497",
+      "note": "CBC：超过 40 万人；农场、放弃收票"
+    },
+    {
+      "topic": "伍德斯托克免费入场",
+      "source": "http://news.bbc.co.uk/1/hi/entertainment/402367.stm",
+      "note": "BBC：近 50 万人，组织者放弃售票"
+    },
+    {
+      "topic": "伍德斯托克宣传语 Three Days of Peace and Music",
+      "source": "https://about.usps.com/newsroom/national-releases/2019/0808-woodstock-rocks-on-forever.pdf",
+      "note": "USPS 新闻稿"
+    }
+  ],
+  "next_steps": [
+    "把 research_leads 逐条补引文和快照，产出 claims.json（人工核验后再写进脚本）",
+    "把 Teaser v0.2 旁白扩写并打磨为 script.md，准备 script.json",
+    "再进入 TTS、anchor_table.json、storyboard.json 与组件缺口评审"
+  ]
+}
