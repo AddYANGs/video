@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T06:06:59+08:00",
+  "updated_at": "2026-12-27T06:08:37+08:00",
   "project": "视频制作",
   "episode": "2026-001-音乐节票价刺客",
   "episode_id": "2026-001",
@@ -61,6 +61,7 @@
     "外置盘配音资产：/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/（混音试听-14、版本备份/第14版、混音收尾操作手册.md）",
     "工作分工迁移：分镜/规范/预览/组件工作已迁移至分镜与动效子工作树；主工作树不再承接草案改动（只维护总控台与已锁定定稿）",
     "版权/口径要点：Woodstock 海报只用 Woodstock_poster_grid.jpg（署名 Arnold Skolnick / Wikimedia Commons，发布前按 Q-014 复核中国大陆版权）；s2.1 人群照片 CC BY-SA 3.0；s6.2 舞台照片 CC BY-SA 2.0；s12.2 Mixkit 1507 仅示意画面；Q-013 为单一受访者说法，保留“未经合同证实”",
+    "当前第 14 版音频分轨现状：外置盘 混音试听-14/重配版 已有 voice_full.wav（纯配音）、bed.wav（配乐床）、mix.wav/mp3（总混音），原配乐素材在 混音试听-06/score/；SFX 尚未加入，且尚未按每期分轨新规统一归档；不得改动已锁定 audio/final，待重启后派配音制作/音乐制作补齐归档",
     "git 远端 push 需先解决 GitHub 401"
   ],
   "decision_log": [
@@ -160,8 +161,8 @@
     "name": "主工作树",
     "path": "/Users/a1/orca/projects/视频制作",
     "branch": "weever",
-    "head": "d05f3e6",
-    "head_subject": "docs: make effect quality first priority above token saving",
+    "head": "2dc78e3",
+    "head_subject": "docs: require per-episode separated audio stems (bgm, music, voice mono, sfx, mix)",
     "head_note": "生成时 HEAD；提交总控台文件后会变化，以 git log -1 为准",
     "status": "分镜与动效（已提交，待用户复审）",
     "dirty": false,
@@ -509,7 +510,8 @@
       "不自动发布、不自动 push；发布前必须人工终审并保留 AI 生成内容标识。",
       "总控只派活、收集摘要、刷新总控台；业务制作由对应子工作树完成。",
       "效果优先：成片效果与质量高于 Token 节省；A 档核心/关键镜头该用足精力与最强模型就用足，Token 分档只用于减少 B/C 与机械活的浪费，不得为省点数牺牲核心镜头、关键动效、事实/版权合规与人工闸门；若冲突，先保效果并向用户说明取舍。",
-      "Token/精力分配：在保证效果的前提下，遵守分镜与动效/docs/19-AI生成Token与精力分配准则.md——先分配再生成；A 档核心（20–25% 内容）花 50–55% 精力，B 档结构/数据 25–30%，C 档常规/过渡 10–15%；机械活交脚本；上下文 60–70% 前落盘写交接；超预算主动停；不重抄旧内容。"
+      "Token/精力分配：在保证效果的前提下，遵守分镜与动效/docs/19-AI生成Token与精力分配准则.md——先分配再生成；A 档核心（20–25% 内容）花 50–55% 精力，B 档结构/数据 25–30%，C 档常规/过渡 10–15%；机械活交脚本；上下文 60–70% 前落盘写交接；超预算主动停；不重抄旧内容。",
+      "音频分轨归档（每期强制）：背景音乐（BGM）、纯音乐/配乐（无旁白无音效）、纯配音（旁白单声道）、纯音效（SFX）与总混音必须分开独立保存，不得只留一个混音文件；每轨写入 manifest（路径/哈希/时长/声道/许可/版本），大 WAV 存入外置盘归档但保留可校验路径。"
     ],
     "stage_mapping_note": "最新业务状态 state.stage=lookdev_rejected_waiting_user 属于 30秒小样阶段内的质感样板（look-dev）子步骤，因此 current_stage_id=teaser_30s 且状态 blocked；storyboard_motion 为 review_pending（v6 已交付、人工复审闸门未通过）；asset_visual 为 in_progress（素材路线待用户拍板）。",
     "confirmed_decisions": [
@@ -690,17 +692,20 @@
           "episodes/<episode>/audio/final/mix.wav（外置盘/本地归档，不入库）",
           "episodes/<episode>/audio/final/manifest.json",
           "episodes/<episode>/audio/final/anchor_table.json",
-          "episodes/<episode>/audio/final/word_timestamps.json"
+          "episodes/<episode>/audio/final/word_timestamps.json",
+          "每期分轨归档（必须分开保存）：背景音乐 BGM、纯音乐/配乐（无旁白无音效）、纯配音（单声道）、纯音效 SFX、总混音；并写入 manifest（路径/哈希/时长/声道/许可/版本）"
         ],
         "auto_acceptance": [
           "audio/final/manifest.json status 为 approved_final",
           "句数与总时长与 script.final.md、anchor_table.json 一致",
           "manifest 中锁定文件 SHA256 校验通过",
+          "每期音频定稿交付必须附完整分轨归档：背景音乐、纯音乐/配乐、纯配音（单声道）、纯音效（SFX）、总混音分别独立保存，manifest 可逐轨校验；既有 2026-001 第 14 版为已锁定定稿，分轨（尤其 SFX）作为重启后的归档补齐任务，不得改动定稿文件",
           "音效尚未加入，待分镜时间点确认后按许可台账叠加"
         ],
         "requires_human": true,
         "approval_key": "audio",
         "human_gate": "旁白与混音版本需用户试听确认（第 14 版已 approved）",
+        "status_note": "第 14 版旁白/混音已 approved 锁定；按每期分轨归档新规，背景音乐/纯音乐/纯配音单声道/纯音效尚未统一归档（SFX 未加入），待重启后派配音制作/音乐制作补齐，不得改动 audio/final。",
         "next": "teaser_30s",
         "runtime_status": "done",
         "approval": "approved"
@@ -795,13 +800,15 @@
           "整片渲染工程（代码与元数据，不入库大视频）",
           "横屏主成片 1920×1080",
           "竖屏 1080×1920 包装版",
-          "音效层与最终混音（不改第 14 版旁白/配乐定稿）"
+          "音效层与最终混音（不改第 14 版旁白/配乐定稿）",
+          "最终分轨归档与 manifest：总混音、背景音乐、纯音乐/配乐、纯配音（单声道）、纯音效 SFX 独立保存"
         ],
         "auto_acceptance": [
           "52 句镜头全部完成，无遗漏或跳句",
           "时间轴完全锚点驱动，renderer 无关，不把事实/文案写死进渲染代码",
           "字幕逐词同步，显示层无标点",
           "遵守锁定基线：s1.6 全程无字、s4.6 极简静默、1999 事故不用现场影像、CRT 仅 s6.2/s7.1/s12.2、竖屏字幕带固定底边 380px@1080×1920",
+          "音频分轨齐全：背景音乐、纯音乐/配乐、纯配音（单声道）、纯音效与总混音独立可播、可哈希校验，manifest 登记完整",
           "未修改 script.final.md、audio/final/、claims.json、四张视觉锚点"
         ],
         "requires_human": false,
@@ -864,6 +871,7 @@
           "必须勾选/标注“含有AI生成内容”",
           "发布前版权与许可复核完成：Woodstock_poster_grid.jpg 按 Q-014 复核中国大陆版权；CC BY-SA 素材保留署名/许可/修改说明/相同方式共享；Mixkit 1507 仅示意画面；Q-013 保留“未经合同证实”",
           "字体只用 OFL 白名单（mono 替换 Menlo）；1999 事故段只用官方记录摘要",
+          "每期音频分轨归档齐全：总混音、背景音乐（BGM）、纯音乐/配乐、纯配音（单声道）、纯音效（SFX）独立保存并写入 manifest",
           "不自动发布、不自动 push"
         ],
         "requires_human": true,
