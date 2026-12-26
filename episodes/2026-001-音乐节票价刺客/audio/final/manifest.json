@@ -1,0 +1,61 @@
+{
+  "episode_id": "2026-001",
+  "version": "v14",
+  "status": "approved_final",
+  "confirmed_at": "2026-12-27",
+  "confirmed_by": "user",
+  "duration_sec": 204.717625,
+  "line_count": 52,
+  "language": "zh-CN",
+  "files": {
+    "audio_mp3": {
+      "path": "audio/final/mix.mp3",
+      "bytes": 4552773,
+      "sha256": "b6e1bd7fd09bf957376ebccf61f66776507e723835b38239e6969ba26f7dc209"
+    },
+    "audio_wav": {
+      "path": "audio/final/mix.wav",
+      "bytes": 39305862,
+      "sha256": "98be4fabc799a585430adabebbccd7f5de8e2123ae32a29954571cf8c05bac57",
+      "git_tracked": false,
+      "note": "wav 体积大，本地归档但被 .gitignore 排除，原文件仍在外部盘"
+    },
+    "script": {
+      "path": "script.final.md",
+      "sha256": "414a1a7a95794e2fa2434f5d398d23f06cc87e88e3ba0fcf74e01082fb4ae293"
+    },
+    "claims": {
+      "path": "claims.json",
+      "sha256": "8c418b12c197d8e473df607751093e139964c99e78160ebe2f3760e86238bfdd"
+    },
+    "anchor_table": {
+      "path": "audio/final/anchor_table.json",
+      "sha256": "ea00601cda7b5533b4c113839be6e6da4d58a6f97174e5d2ffce1b866758f0d9"
+    },
+    "word_timestamps": {
+      "path": "audio/final/word_timestamps.json",
+      "sha256": "77ee8d94edb6eb0198243b2725da841e82939d7109d3424828c13d2c9d4d6d31"
+    },
+    "srts": {
+      "path": "audio/final/voice_full.srt",
+      "sha256": "d7de5d31c7b9418c95a4187ac16c48992a92955b62c9f0e781b1847cd6c806a5"
+    },
+    "对照稿": {
+      "path": "audio/final/对照稿.txt",
+      "sha256": "7a0d3140b97545bfdbc53337ec7ef0b26eacb2d70a4bd474b889216086ff427d"
+    },
+    "mix_cues": {
+      "path": "audio/final/mix_cues.json",
+      "sha256": "00498acf0adc84b7c1199c1490f73e59e8f7f8b5741a8d9556de22aa18aba334"
+    }
+  },
+  "source_version_dir": "/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/混音试听-14",
+  "backup_dir": "/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/版本备份/第14版",
+  "method_doc": "docs/13-混音收尾操作手册.md",
+  "external_backup_handbook": "/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/混音收尾操作手册.md",
+  "notes": [
+    "旁白与配乐第14版定稿；结尾配乐为最后8拍完整播放+最后一击混响尾音约1s，未做整段渐弱/抬音量。",
+    "音效尚未加入：待分镜与动效时间点确认后，按 anchor_table.json 叠加并建许可台账。",
+    "所有历史版本见外置盘 版本备份/ 目录，回滚脚本 版本备份/回滚到版本.sh。"
+  ]
+}

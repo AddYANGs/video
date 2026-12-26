@@ -1,0 +1,41 @@
+{
+  "episode_id": "2026-001",
+  "stage": "storyboard",
+  "approvals": {
+    "topic": "approved",
+    "script": "approved",
+    "audio": "approved",
+    "publish": "pending"
+  },
+  "approval_notes": {
+    "script": "2026-12-27 用户确认第14版为定稿",
+    "audio": "2026-12-27 用户反馈“这次终于差不多可以了”，第14版定稿；结尾做法见 docs/13-混音收尾操作手册.md",
+    "publish": "待成片人工终审"
+  },
+  "artifacts": {
+    "brief": "episodes/2026-001-音乐节票价刺客/brief.json",
+    "claims": "episodes/2026-001-音乐节票价刺客/claims.json",
+    "outline": "episodes/2026-001-音乐节票价刺客/outline.md",
+    "script_final": "episodes/2026-001-音乐节票价刺客/script.final.md",
+    "script_superseded": [
+      "episodes/2026-001-音乐节票价刺客/script.md",
+      "episodes/2026-001-音乐节票价刺客/script.cut02.md",
+      "episodes/2026-001-音乐节票价刺客/script.v2.md",
+      "episodes/2026-001-音乐节票价刺客/script.teaser.md",
+      "episodes/2026-001-音乐节票价刺客/script.teaser.v2.md"
+    ],
+    "audio_final_manifest": "episodes/2026-001-音乐节票价刺客/audio/final/manifest.json",
+    "audio_final_mp3": "episodes/2026-001-音乐节票价刺客/audio/final/mix.mp3",
+    "audio_final_wav": "/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/混音试听-14/重配版/mix.wav",
+    "timeline": "episodes/2026-001-音乐节票价刺客/audio/final/anchor_table.json",
+    "words": "episodes/2026-001-音乐节票价刺客/audio/final/word_timestamps.json",
+    "srts": "episodes/2026-001-音乐节票价刺客/audio/final/voice_full.srt",
+    "对照稿": "episodes/2026-001-音乐节票价刺客/audio/final/对照稿.txt",
+    "mixing_method_doc": "docs/13-混音收尾操作手册.md",
+    "version_backup_dir": "/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/版本备份/第14版",
+    "visual_design_dir": "/Volumes/AddYoung_1T/视频制作/视觉设计",
+    "style_review_html": "/Volumes/AddYoung_1T/视频制作/视觉设计/布怕万一-视觉复核.html"
+  },
+  "next_task": "episodes/2026-001-音乐节票价刺客/tasks/T-2026-001-storyboard.md",
+  "updated_at": "2026-12-27"
+}

@@ -21,3 +21,6 @@ __pycache__/
 episodes/*/out/
 episodes/*/project/out/
 *.tmp
+
+# Final audio archive: keep local wav on disk, do not push to git (manifest + mp3 tracked)
+episodes/*/audio/final/*.wav
