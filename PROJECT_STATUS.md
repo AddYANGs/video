@@ -1,7 +1,7 @@
 # 项目总控台 · PROJECT_STATUS
 
 > 本文件由 `scripts/collect_project_status.py` 自动生成；总控维护，子工位不要直接修改。
-> 最近更新时间：2026-12-27T06:01:16+08:00
+> 最近更新时间：2026-12-27T06:04:59+08:00
 > 扫描范围：主工作树 `/Users/a1/orca/projects/视频制作` + 子工作树目录 `/Users/a1/orca/workspaces/视频制作`（共 8 个子工作树）
 > 已合并 `docs/21-旧主对话要点归档.md` 中仍然有效的内容；过时或与仓库冲突项未覆盖，见风险清单与总控汇报。
 
@@ -136,5 +136,5 @@
 
 ## 七、最近更新时间
 
-- 2026-12-27T06:01:16+08:00
+- 2026-12-27T06:04:59+08:00
 - 子工位完成派活后，请更新各自工作树根目录的 `HANDOFF.md`（或 `state.json`）并 git commit；总控随后运行 `python3 scripts/collect_project_status.py` 刷新本文件。
