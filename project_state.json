@@ -1,17 +1,108 @@
 {
-  "updated_at": "2026-12-27T05:39:58+08:00",
+  "updated_at": "2026-12-27T05:47:31+08:00",
   "project": "视频制作",
   "episode": "2026-001-音乐节票价刺客",
   "episode_id": "2026-001",
+  "archive_source": "docs/21-旧主对话要点归档.md",
+  "project_goal": "做「差评君 × 回形针」风格的二维动效科普频道：代码做视频（HyperFrames 主 / Remotion 备选）+ GPT-6.3 编导/QA + DeepSeek 工程执行 + Seed TTS 3.0 配音 + 人工三道闸门；稳定周更、95% AI + 5% 人工。",
+  "episode_baseline": {
+    "episode": "2026-001《音乐节票价刺客》",
+    "format": "B 站横屏 16:9 主成片 + 竖屏 9:16 二次包装",
+    "duration_sec": 204.717625,
+    "line_count": 52,
+    "current_state": "文案/第 14 版音频已锁定；分镜 v6 已交付待复审；视觉主风格=2D 白色等距线稿；质感样板 v0.1/v0.2 均被否决；项目暂停，等用户发话（考虑等 GPT 点数恢复；不得擅自生成）。"
+  },
+  "stage_mapping_note": "最新业务状态 state.stage=lookdev_rejected_waiting_user 属于 30秒小样阶段内的质感样板（look-dev）子步骤，因此 current_stage_id=teaser_30s 且状态 blocked；storyboard_motion 为 review_pending（v6 已交付、人工复审闸门未通过）；asset_visual 为 in_progress（素材路线待用户拍板）。",
+  "locked_baseline": {
+    "script": "episodes/2026-001-音乐节票价刺客/script.final.md（第 14 版，52 句；旧版 script.md/script.v2.md/script.cut02.md/script.teaser*.md 已取代；SHA256 与 manifest 一致）",
+    "audio": "episodes/2026-001-音乐节票价刺客/audio/final/ 全部锁定（mix.mp3、manifest.json、anchor_table.json、word_timestamps.json、voice_full.srt、对照稿.txt、mix_cues.json；wav 被 .gitignore 排除但在外置盘/本地归档）；manifest v14/approved_final，204.717625s，52 句；结尾做法见 docs/13-混音收尾操作手册.md",
+    "claims": "episodes/2026-001-音乐节票价刺客/claims.json（55 条 claims + 13 条 open_questions；SHA256 与 manifest 一致）；sources/ 30 份来源快照",
+    "style_anchors": "四张视觉锚点：分镜与动效/docs/assets/style-anchors/ 锚点01–04（外置盘 /Volumes/AddYoung_1T/视频制作/视觉设计/风格锚点/ 副本）",
+    "palette": [
+      "深黑底 #070A09 / #0B0F0D，网格 rgba(170,190,180,.10–.16)",
+      "灰白线稿 #ECEFEA / #C7CEC8 / #8B938D / #39413C",
+      "薄荷绿 #A9E7CF ≤8%，每帧最多一处强调，画面与字幕互斥",
+      "米白 #EDE6D6 8–15%（字幕带/人话/喜剧），黑字 #101310；不加第三彩色"
+    ],
+    "visual_rules": [
+      "主视觉默认=2D 白色等距线稿/排线（锚点 02/03）；灰白泥塑 3D 全片仅 1–2 个关键镜头且位置由用户拍板，未拍板前不做 3D",
+      "工具人=角色档案 v1 的 2D 手绘平涂+墨线（/Volumes/AddYoung_1T/视频制作/视觉设计/角色档案/齐刘海小孩-v1/，01-正面定稿.png），2D 分层关节 rig；禁止 3D 粘土小人/写实体积",
+      "CRT 只在 s6.2、s7.1、s12.2 使用：窄边框（屏幕占机身宽 ≥82%）+ 右侧极简控制面板，无天线/底座/支架，屏内无文字，机内灰度/细扫描线/轻桶形/反光",
+      "禁用旧纸纹/牛皮纸/撕纸/墨迹/水印/实体印章（Stamp 停用）",
+      "主体素材必须来自真实图像/插画/建模资产；禁止用 SVG/CSS 几何图元从零画主体冒充插画；角色动作需有对应分件/姿势素材"
+    ],
+    "special_shots": [
+      "s1.6：从本句起点到下句起点关闭所有文字/Logo/字幕带/标注/频道栏",
+      "s4.6：极简静默，深黑+原句整行一次对焦，无图像、无额外音效、原混音不动",
+      "1999 事故段：不用现场影像/不做事故重演，只用官方文字摘要+白色线框图标"
+    ],
+    "subtitle_rules": [
+      "米白字幕带黑粗体；同屏只高亮一个薄荷绿关键词",
+      "字幕文本一律不放标点符号（中英文都去掉；只在字幕显示层过滤，原文/脚本/音频/时间表不改；数字区间写“5到6”等）",
+      "竖屏 9:16 模板 A 39 句 / B 10 句 / C 3 句，字幕带固定底边 380px@1080×1920（190px@540×960）；s1.6 无字镜头不设字幕带"
+    ],
+    "prohibitions": [
+      "不花钱、不擅自调用 GPT 消耗点数、不装环境、不联网下载未授权素材、不发布、不 push",
+      "不编造事实/来源；时间只用 anchor_table.json + word_timestamps.json，不手写秒数",
+      "字体只用 OFL 白名单（样板中 mono 仍用本机 Menlo，正式工程需替换）；AI 生成须标注；发布必标“含有AI生成内容”",
+      "不修改锁定文件；不删除/移动/覆盖子工作树；不把示意图冒充质感样板"
+    ]
+  },
+  "known_facts": [
+    "分镜 v6：style_bible_version 0.3.0，52 句，185 个词级触发点，52 句逐字对齐，validate_storyboard.py PASS（仅余 47 条组件缺口提示）",
+    "组件缺口 12 类：8 个 P0 + 4 个 P1；47 句待人工验收，5 句使用已批准组件（TitleSmash 3 / QuoteCard 1 / EndCard 1）",
+    "30 秒小样方案（docs/15）：0:00–0:31 共 8 镜 s1.1/s1.2/s1.3/s1.5/s1.6/s2.1/s2.2/s2.4，音频取第 14 版混音 0:00–0:31",
+    "渲染环境（分镜与动效子工作树）：HyperFrames 0.10.75（Apache-2.0），Node v22.24.0，FFmpeg/FFprobe 9.1-tessus，Chrome headless-shell 158.0.8127.107，遥测禁用，冒烟 PASS（2s 1920×1080 30fps）",
+    "预览：previews/分镜v4动效预览-深黑网格等距3D.html、previews/分镜v4-竖屏9x16预览.html、previews/v6-timing.js",
+    "GPT 修改版 v6 原样保留：备份 episodes/2026-001-音乐节票价刺客/versions/GPT修改版-v6/，git tag gpt-v6 = 87bd73b，外置盘 /Volumes/AddYoung_1T/视频制作/版本备份/GPT修改版-v6/",
+    "视觉方向纠偏：docs/16 v1.5；样板 v0.1/v0.2 记录在分镜与动效/docs/21、22，反面教材 docs/23 + docs/assets/review/ 4 张 webp",
+    "外置盘素材：/Volumes/AddYoung_1T/视频制作/素材库/2026-001-音乐节票价刺客/（中文素材清单.csv、图片、视频、许可记录）；许可台账 /Volumes/AddYoung_1T/视频制作/动效资产库/许可台账.md",
+    "外置盘视觉资产：/Volumes/AddYoung_1T/视频制作/视觉设计/（多轮试色、角色档案/齐刘海小孩-v1、布怕万一-视觉复核.html、风格锚点副本、质感样板-v0.1/v0.2）；风格锚点已复制到分镜与动效/docs/assets/style-anchors/",
+    "外置盘配音资产：/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/（混音试听-14、版本备份/第14版、混音收尾操作手册.md）",
+    "工作分工迁移：分镜/规范/预览/组件工作已迁移至分镜与动效子工作树；主工作树不再承接草案改动（只维护总控台与已锁定定稿）",
+    "版权/口径要点：Woodstock 海报只用 Woodstock_poster_grid.jpg（署名 Arnold Skolnick / Wikimedia Commons，发布前按 Q-014 复核中国大陆版权）；s2.1 人群照片 CC BY-SA 3.0；s6.2 舞台照片 CC BY-SA 2.0；s12.2 Mixkit 1507 仅示意画面；Q-013 为单一受访者说法，保留“未经合同证实”",
+    "git 远端 push 需先解决 GitHub 401"
+  ],
+  "decision_log": [
+    "2026-12-25：首期选题锁定《音乐节是怎么从“爱与和平”变成“票价刺客”的？》（brief.json + dfabcba）",
+    "2026-12-25~26：完成技术/流程调研 docs/00–13（HyperFrames 主 + Remotion 备选、GPT 编导/QA + DeepSeek 工程、Seed TTS 3.0、人工三道闸门、本地仓库编排）",
+    "2026-12-27：用户授权安装 HyperFrames 0.10.75（Apache-2.0），冒烟 PASS（docs/18）",
+    "2026-12-27：配色两轮候选均被否，最终锁定薄荷绿+米白，不加第三彩色（docs/16 §二·补）",
+    "2026-12-27：GPT-6.3 Astra 极致模式修订分镜 v6（87bd73b），消耗约 63% 点数（docs/19）；原样保留 tag gpt-v6",
+    "2026-12-27：用户视觉纠偏——主视觉=2D 白色等距线稿，3D 仅 1–2 个关键镜头，工具人保持 2D 手绘（docs/16 v1.5，ce75300）",
+    "2026-12-27：质感样板 v0.1/v0.2 均被用户否决，硬规则=代码只做动效合成、主体素材用真实图像/插画/建模（docs/23）",
+    "2026-12-27：字幕无标点规则锁定（118fa5e）",
+    "2026-12-27：用户表示“先算了吧，等 GPT 点数恢复了再用，不勉强你了”；项目暂停等用户发话",
+    "2026-12-27：总控台启用（主工作树 docs/20、PROJECT_STATUS.md、project_state.json、pipeline.json、collector、HANDOFF 模板）"
+  ],
+  "doc_sync_notes": [
+    "docs/09-待决策问题.md 仍写决策 1–3、5–8 待确认（实际选题/脚本/音频已确认）；以 brief.json/state.json/总控台为准，不直接覆盖旧文档",
+    "AGENTS.md §6 仍写“未安装 Node.js、FFmpeg、Homebrew、Codex/Claude CLI”（实际分镜与动效子工作树已就绪 HyperFrames/Node/FFmpeg，见 docs/18）；以仓库实际状态为准",
+    "主工作树 docs/ 尚未同步分镜与动效子工作树的规范 15/16/17/18/19 等；读取时路径以 /Users/a1/orca/workspaces/视频制作/分镜与动效/ 为准",
+    "同名文档提示：主工作树 docs/21-旧主对话要点归档.md 与 分镜与动效/docs/21-质感样板v0.1记录.md 同名不同文，引用需带工作树前缀"
+  ],
+  "next_step_recommendations": [
+    "新总控先与用户确认是否继续等待 GPT 点数/素材路线；用户发话前不生成任何新样板或视频",
+    "若继续：先做 ≤1 页素材路线方案（AI 生成锚点 02/03 风线稿图像素材 + 2.5D 动效，代码只做分层/视差/描线/字幕），用户确认后再做 30 秒小样（横屏+竖屏包装）",
+    "可先做的本地无风险准备：逐句素材清单与许可台账、无标点字幕派生表/过滤函数、12 组件规格、竖屏包装层骨架、QA 检查脚本",
+    "处理仓库卫生：确认总控台文件纳入版本管理；解决 GitHub 401 后在关键节点 push；同步主/子工作树状态但不要强制覆盖",
+    "发布前逐项过：版权复核、口径限定、字体许可、AI 标识、1999 严肃段、片尾八拍与第 14 版混音核对、竖屏安全区"
+  ],
   "current_stage": "2026-001-音乐节票价刺客 · 30秒小样：质感样板 v0.1/v0.2 被用户否决，暂停待用户拍板",
   "current_stage_id": "teaser_30s",
   "next_action": "暂停，等用户发话（用户表示考虑等 GPT 点数恢复再用；不勉强、不擅自生成）。重新开工前先定素材路线：AI 生成锚点风图像素材（或专业插画/建模）+ 2.5D 动效组装，禁止用 SVG 几何图元手画主体；并先读 docs/23 反面教材与 docs/16 v1.5；3D 仍只限用户拍板的 1–2 个关键镜头。",
   "pending_decisions": [
     "分镜与动效版本人工复审确认（storyboard_motion=tentatively_approved，待用户确认）",
-    "30 秒风格小样人工确认（横屏 16:9 + 竖屏 9:16 包装版）（style_teaser 未记录）；当前说明：look-dev v0.1 与 v0.2 均被用户否决；需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
+    "30 秒风格小样人工确认（横屏 16:9 + 竖屏 9:16 包装版）（style_teaser 未记录）；当前说明：look-dev v0.1 与 v0.2 均被用户否决；项目暂停，等用户发话（考虑等 GPT 点数恢复，不得擅自生成）。方案：docs/15 0:00–0:31 共 8 镜（s1.1/s1.2/s1.3/s1.5/s1.6/s2.1/s2.2/s2.4）；开工前需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
     "缺口组件人工验收后登记 components/catalog.json（components 未记录）",
     "成片发布终审；人工确认并保留 AI 生成内容标识，禁止自动发布（publish=pending）",
-    "最新工位状态：2026-001 质感样板 v0.1/v0.2 被用户否决，暂停待用户拍板；需用户拍板后才能继续（下一步见下）"
+    "最新工位状态：2026-001 质感样板 v0.1/v0.2 被用户否决，暂停待用户拍板；需用户拍板后才能继续（下一步见下）",
+    "素材路线：AI 生成锚点风图像素材 + 2.5D 动效 / 专业插画 / 建模（用户暂停中，考虑等 GPT 点数恢复）",
+    "全片 1–2 个 3D 灰白泥塑关键镜头放哪几句（未指定前不做 3D）",
+    "分镜 v6 复审：按 2D 白色等距线稿新规则复核",
+    "30 秒小样的具体范围/素材，以及是否用 GPT 协助",
+    "伍德斯托克海报中国大陆版权复核（Q-014）与 Q-013 口径人工确认",
+    "字体 mono 合规：正式工程替换为 OFL 白名单字体（样板 Menlo 为遗留）"
   ],
   "risks": [
     "工作区有未提交改动：分镜与动效（修改 0 / 未跟踪 2）",
@@ -21,8 +112,12 @@
     "缺少 HANDOFF.md/state.json 规范回执（状态待确认）：大纲、素材搜集、编剧、视觉设计、调研-2、配音制作、音乐制作",
     "多处 state.json 阶段不一致（分镜与动效 stage=lookdev_rejected_waiting_user；主工作树 stage=storyboard）；以最新修改的 分镜与动效 为准，主工作树 state.json 可能未同步。",
     "组件缺口：47 句主组件仍为缺口组件，待人工验收；5 句使用已批准组件（来源 component_gaps.md）",
-    "当前阶段阻塞：look-dev v0.1 与 v0.2 均被用户否决；需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
+    "当前阶段阻塞：look-dev v0.1 与 v0.2 均被用户否决；项目暂停，等用户发话（考虑等 GPT 点数恢复，不得擅自生成）。方案：docs/15 0:00–0:31 共 8 镜（s1.1/s1.2/s1.3/s1.5/s1.6/s2.1/s2.2/s2.4）；开工前需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
     "后续阶段仍有 8 项待完成（详见 project_state.json 的 remaining_stages）",
+    "文档不同步（以仓库实际状态为准，不覆盖旧文档）：docs/09-待决策问题.md 仍写决策 1–3、5–8 待确认（实际选题/脚本/音频已确认）；以 brief.json/state.json/总控台为准，不直接覆盖旧文档",
+    "文档不同步（以仓库实际状态为准，不覆盖旧文档）：AGENTS.md §6 仍写“未安装 Node.js、FFmpeg、Homebrew、Codex/Claude CLI”（实际分镜与动效子工作树已就绪 HyperFrames/Node/FFmpeg，见 docs/18）；以仓库实际状态为准",
+    "文档不同步（以仓库实际状态为准，不覆盖旧文档）：主工作树 docs/ 尚未同步分镜与动效子工作树的规范 15/16/17/18/19 等；读取时路径以 /Users/a1/orca/workspaces/视频制作/分镜与动效/ 为准",
+    "文档不同步（以仓库实际状态为准，不覆盖旧文档）：同名文档提示：主工作树 docs/21-旧主对话要点归档.md 与 分镜与动效/docs/21-质感样板v0.1记录.md 同名不同文，引用需带工作树前缀",
     "锁定文件禁止修改：script.final.md、audio/final/、claims.json、四张视觉锚点；禁止自动发布、禁止 push。",
     "各子工位完成派活后必须更新自己工作树根目录的 HANDOFF.md（或 state.json）并 git commit；总控只维护总控台文件。"
   ],
@@ -47,8 +142,9 @@
     "name": "主工作树",
     "path": "/Users/a1/orca/projects/视频制作",
     "branch": "weever",
-    "head": "fca03bd",
-    "head_subject": "docs: add project control desk (status, pipeline, collector, handoff template, usage guide)",
+    "head": "7081708",
+    "head_subject": "docs: merge old main-conversation archive into control desk",
+    "head_note": "生成时 HEAD；提交总控台文件后会变化，以 git log -1 为准",
     "status": "分镜与动效（已提交，待用户复审）",
     "dirty": false,
     "source": "episodes/2026-001-音乐节票价刺客/state.json",
@@ -395,6 +491,7 @@
       "不自动发布、不自动 push；发布前必须人工终审并保留 AI 生成内容标识。",
       "总控只派活、收集摘要、刷新总控台；业务制作由对应子工作树完成。"
     ],
+    "stage_mapping_note": "最新业务状态 state.stage=lookdev_rejected_waiting_user 属于 30秒小样阶段内的质感样板（look-dev）子步骤，因此 current_stage_id=teaser_30s 且状态 blocked；storyboard_motion 为 review_pending（v6 已交付、人工复审闸门未通过）；asset_visual 为 in_progress（素材路线待用户拍板）。",
     "current_stage_id": "teaser_30s",
     "stages": [
       {
@@ -462,7 +559,7 @@
         "id": "storyboard_motion",
         "order": 3,
         "name": "分镜与动效",
-        "status": "done",
+        "status": "review_pending",
         "owners": [
           "分镜与动效"
         ],
@@ -493,8 +590,9 @@
         "requires_human": true,
         "approval_key": "storyboard_motion",
         "human_gate": "分镜与动效版本需用户复审确认后再进入小样制作",
+        "status_note": "v6 已交付（87bd73b / tag gpt-v6），人工复审闸门待用户确认；视觉纠偏后需按 docs/16 v1.5 复核",
         "next": "asset_visual",
-        "runtime_status": "done",
+        "runtime_status": "review_pending",
         "approval": "tentatively_approved"
       },
       {
@@ -513,7 +611,7 @@
           "docs/23-反面教材与用户反馈记录.md"
         ],
         "outputs": [
-          "素材清单与许可台账（外置盘）",
+          "素材清单与许可台账（外置盘 /Volumes/AddYoung_1T/视频制作/素材库/2026-001-音乐节票价刺客/ 与 /Volumes/AddYoung_1T/视频制作/动效资产库/许可台账.md）",
           "字体清单（OFL 白名单）",
           "角色档案 v1（2D 手绘平涂 + 墨线）",
           "视觉风格锚点与视觉复核页"
@@ -523,7 +621,8 @@
           "字体仅使用 OFL 白名单",
           "1999 年事故段不使用现场影像",
           "海报版权按 claims.json 相关待核项复核",
-          "主体素材来自真实图像/插画/建模资产，不用 SVG 几何图元从零画主体"
+          "主体素材来自真实图像/插画/建模资产，不用 SVG 几何图元从零画主体；角色动作需有对应分件/姿势素材",
+          "正式工程 mono 字体替换为本机 Menlo 之外的 OFL 白名单字体"
         ],
         "requires_human": false,
         "approval_key": null,
@@ -600,7 +699,7 @@
         "requires_human": true,
         "approval_key": "style_teaser",
         "human_gate": "风格小样（横屏 16:9 + 竖屏 9:16 包装版）必须经用户人工确认",
-        "notes": "当前阻塞：look-dev v0.1 与 v0.2 均被用户否决；需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
+        "notes": "当前阻塞：look-dev v0.1 与 v0.2 均被用户否决；项目暂停，等用户发话（考虑等 GPT 点数恢复，不得擅自生成）。方案：docs/15 0:00–0:31 共 8 镜（s1.1/s1.2/s1.3/s1.5/s1.6/s2.1/s2.2/s2.4）；开工前需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
         "next": "components",
         "runtime_status": "blocked",
         "approval": "未记录"
@@ -614,7 +713,7 @@
           "分镜与动效"
         ],
         "inputs": [
-          "component_gaps.md（12 类缺口组件，47 句待验收）",
+          "component_gaps.md（12 类缺口组件：8 个 P0 + 4 个 P1，47 句待验收）",
           "storyboard.json",
           "docs/14-动效与效果资产库手册.md",
           "docs/16-视觉风格锚定与统一规范.md"
@@ -625,7 +724,7 @@
           "许可台账更新"
         ],
         "auto_acceptance": [
-          "47 句待验收组件全部实现，或经用户批准按退化方案替代",
+          "47 句待验收组件（12 类：8 个 P0 + 4 个 P1）全部实现，或经用户批准按退化方案替代",
           "每个组件通过横竖取景、词级定位、暂停重播一致性",
           "每秒 8 次几何检查（重叠/出框/遮挡/低对比/小字）通过",
           "组件登记前经人工验收并写入 components/catalog.json",
@@ -662,6 +761,7 @@
           "52 句镜头全部完成，无遗漏或跳句",
           "时间轴完全锚点驱动，renderer 无关，不把事实/文案写死进渲染代码",
           "字幕逐词同步，显示层无标点",
+          "遵守锁定基线：s1.6 全程无字、s4.6 极简静默、1999 事故不用现场影像、CRT 仅 s6.2/s7.1/s12.2、竖屏字幕带固定底边 380px@1080×1920",
           "未修改 script.final.md、audio/final/、claims.json、四张视觉锚点"
         ],
         "requires_human": false,
@@ -722,7 +822,8 @@
         "auto_acceptance": [
           "用户人工终审明确通过",
           "必须勾选/标注“含有AI生成内容”",
-          "发布前版权与许可复核完成",
+          "发布前版权与许可复核完成：Woodstock_poster_grid.jpg 按 Q-014 复核中国大陆版权；CC BY-SA 素材保留署名/许可/修改说明/相同方式共享；Mixkit 1507 仅示意画面；Q-013 保留“未经合同证实”",
+          "字体只用 OFL 白名单（mono 替换 Menlo）；1999 事故段只用官方记录摘要",
           "不自动发布、不自动 push"
         ],
         "requires_human": true,

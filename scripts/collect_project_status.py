@@ -772,6 +772,16 @@ def collect_all() -> Dict[str, Any]:
     pipeline = read_json(ROOT / "pipeline.json")
     if not isinstance(pipeline, dict):
         pipeline = {}
+    archive_pending = [
+        str(x).strip()
+        for x in (pipeline.get("archive_pending_decisions") or [])
+        if str(x).strip()
+    ]
+    doc_sync_notes = [
+        str(x).strip()
+        for x in (pipeline.get("doc_sync_notes") or [])
+        if str(x).strip()
+    ]
 
     # 收集所有 state.json（主工作树 + 子工作树）用于判定最新状态 / 阶段不一致
     all_states: List[Dict[str, Any]] = []
@@ -898,6 +908,9 @@ def collect_all() -> Dict[str, Any]:
             text = f"{wt['name']}：{item}"
             if text not in pending_decisions:
                 pending_decisions.append(text)
+    for item in archive_pending:
+        if item not in pending_decisions:
+            pending_decisions.append(item)
     pending_decisions = dedupe(pending_decisions)
 
     # 风险
@@ -955,6 +968,9 @@ def collect_all() -> Dict[str, Any]:
     if isinstance(remaining, list):
         risks.append("后续阶段仍有 " + str(len(remaining)) + " 项待完成（详见 project_state.json 的 remaining_stages）")
 
+    for note in doc_sync_notes:
+        risks.append(f"文档不同步（以仓库实际状态为准，不覆盖旧文档）：{note}")
+
     risks.append("锁定文件禁止修改：script.final.md、audio/final/、claims.json、四张视觉锚点；禁止自动发布、禁止 push。")
     risks.append("各子工位完成派活后必须更新自己工作树根目录的 HANDOFF.md（或 state.json）并 git commit；总控只维护总控台文件。")
     risks = dedupe(risks)
@@ -965,6 +981,7 @@ def collect_all() -> Dict[str, Any]:
         "version": pipeline.get("version"),
         "updated_at": pipeline.get("updated_at"),
         "principles": pipeline.get("principles", []),
+        "stage_mapping_note": pipeline.get("stage_mapping_note"),
         "current_stage_id": pipeline_stage_id,
         "stages": [],
         "gates": gate_status,
@@ -1017,6 +1034,15 @@ def collect_all() -> Dict[str, Any]:
         "project": "视频制作",
         "episode": episode_label,
         "episode_id": episode_id,
+        "archive_source": "docs/21-旧主对话要点归档.md",
+        "project_goal": pipeline.get("project_goal"),
+        "episode_baseline": pipeline.get("episode_baseline"),
+        "stage_mapping_note": pipeline.get("stage_mapping_note"),
+        "locked_baseline": pipeline.get("locked_baseline"),
+        "known_facts": pipeline.get("known_facts", []),
+        "decision_log": pipeline.get("decision_log", []),
+        "doc_sync_notes": doc_sync_notes,
+        "next_step_recommendations": pipeline.get("next_step_recommendations", []),
         "current_stage": current_stage,
         "current_stage_id": pipeline_stage_id,
         "next_action": next_action,
@@ -1030,6 +1056,7 @@ def collect_all() -> Dict[str, Any]:
             "branch": main_info["branch"],
             "head": main_info["head"],
             "head_subject": main_info["head_subject"],
+            "head_note": "生成时 HEAD；提交总控台文件后会变化，以 git log -1 为准",
             "status": main_info["status"],
             "dirty": main_info["dirty"],
             "source": main_info["source"],
@@ -1071,12 +1098,30 @@ def render_markdown(state: Dict[str, Any]) -> str:
     lines.append(
         f"> 扫描范围：主工作树 `{state['main_worktree']['path']}` + 子工作树目录 `{state['scan']['workspaces_dir']}`（共 {len(state['worktrees'])} 个子工作树）"
     )
+    lines.append("> 已合并 `docs/21-旧主对话要点归档.md` 中仍然有效的内容；过时或与仓库冲突项未覆盖，见风险清单与总控汇报。")
     lines.append("")
 
-    lines.append("## 一、项目当前阶段")
+    lines.append("## 一、项目目标与当前阶段")
     lines.append("")
+    if state.get("project_goal"):
+        lines.append(f"- 项目目标：{state['project_goal']}")
+    baseline = state.get("episode_baseline") or {}
+    if isinstance(baseline, dict) and baseline:
+        fmt = baseline.get("format") or ""
+        count = baseline.get("line_count")
+        dur = baseline.get("duration_sec")
+        detail = "，".join(
+            x for x in [
+                fmt,
+                f"{count} 句" if count is not None else "",
+                f"总时长 {dur}s" if dur is not None else "",
+            ] if x
+        )
+        lines.append(f"- 首期：{baseline.get('episode') or state.get('episode')}（{detail}）")
     lines.append(f"- 当前项目/期数：{state.get('episode') or '2026-001'}")
     lines.append(f"- 当前阶段：{state.get('current_stage')}")
+    if state.get("stage_mapping_note"):
+        lines.append(f"- 阶段映射说明：{state['stage_mapping_note']}")
     lines.append(f"- 下一步：{state.get('next_action')}")
     approvals = state.get("approvals") or {}
     if approvals:
@@ -1093,7 +1138,7 @@ def render_markdown(state: Dict[str, Any]) -> str:
         lines.append(f"- 人工闸门：{gate_text}")
     mw = state.get("main_worktree", {})
     lines.append(
-        f"- 主工作树：分支 `{mw.get('branch') or '?'}`，HEAD `{mw.get('head') or '?'}`（{mw.get('head_subject') or ''}），状态：{'有未提交改动' if mw.get('dirty') else '干净'}"
+        f"- 主工作树：分支 `{mw.get('branch') or '?'}`，状态：{'有未提交改动' if mw.get('dirty') else '干净'}（主工作树 HEAD 以 `git log -1` 为准，避免生成文件自引用）"
     )
     locked = state.get("locked_files") or {}
     if locked.get("checked") and locked.get("ok") is True:
@@ -1106,7 +1151,36 @@ def render_markdown(state: Dict[str, Any]) -> str:
         lines.append("- 锁定文件校验：未执行（缺少可读 manifest）")
     lines.append("")
 
-    lines.append(f"## 二、子工位状态表（共 {len(state['worktrees'])} 个）")
+    lines.append("## 二、当前基线（锁定文件与硬规则）")
+    lines.append("")
+    lb = state.get("locked_baseline") or {}
+    if isinstance(lb, dict) and lb:
+        lines.append("### 锁定文件与依据")
+        for key, label in (
+            ("script", "定稿脚本"),
+            ("audio", "定稿音频"),
+            ("claims", "事实台账"),
+            ("style_anchors", "视觉锚点"),
+        ):
+            if lb.get(key):
+                lines.append(f"- {label}：{lb[key]}")
+        for key, title in (
+            ("palette", "锁定色板"),
+            ("visual_rules", "主视觉与工具人硬规则"),
+            ("special_shots", "特殊镜头铁律"),
+            ("subtitle_rules", "字幕规则"),
+            ("prohibitions", "通用禁止"),
+        ):
+            items = lb.get(key)
+            if isinstance(items, list) and items:
+                lines.append(f"### {title}")
+                for item in items:
+                    lines.append(f"- {item}")
+    else:
+        lines.append("- 暂无")
+    lines.append("")
+
+    lines.append(f"## 三、子工位状态表（共 {len(state['worktrees'])} 个）")
     lines.append("")
     lines.append("| 工位 | 职责 | 最新状态 | 最新 git 提交 | 下一步 | 阻塞 |")
     lines.append("|---|---|---|---|---|---|")
@@ -1128,7 +1202,7 @@ def render_markdown(state: Dict[str, Any]) -> str:
         )
     lines.append("")
 
-    lines.append("## 三、当前待用户拍板的事项")
+    lines.append("## 四、当前待用户拍板的事项")
     lines.append("")
     pending = state.get("pending_decisions") or []
     if pending:
@@ -1138,7 +1212,7 @@ def render_markdown(state: Dict[str, Any]) -> str:
         lines.append("- 暂无")
     lines.append("")
 
-    lines.append("## 四、当前风险和注意事项")
+    lines.append("## 五、当前风险和注意事项")
     lines.append("")
     risks = state.get("risks") or []
     if risks:
@@ -1148,7 +1222,31 @@ def render_markdown(state: Dict[str, Any]) -> str:
         lines.append("- 暂无")
     lines.append("")
 
-    lines.append("## 五、最近更新时间")
+    lines.append("## 六、关键事实、历史决策与建议")
+    lines.append("")
+    known_facts = state.get("known_facts") or []
+    decision_log = state.get("decision_log") or []
+    recommendations = state.get("next_step_recommendations") or []
+    if known_facts:
+        lines.append("### 已知关键事实")
+        for item in known_facts:
+            lines.append(f"- {item}")
+        lines.append("")
+    if decision_log:
+        lines.append("### 历史决策记录")
+        for item in decision_log:
+            lines.append(f"- {item}")
+        lines.append("")
+    if recommendations:
+        lines.append("### 下一步建议（来自归档，供参考）")
+        for item in recommendations:
+            lines.append(f"- {item}")
+        lines.append("")
+    if not (known_facts or decision_log or recommendations):
+        lines.append("- 暂无")
+        lines.append("")
+
+    lines.append("## 七、最近更新时间")
     lines.append("")
     lines.append(f"- {updated}")
     lines.append("- 子工位完成派活后，请更新各自工作树根目录的 `HANDOFF.md`（或 `state.json`）并 git commit；总控随后运行 `python3 scripts/collect_project_status.py` 刷新本文件。")
