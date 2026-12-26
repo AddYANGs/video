@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:47:31+08:00",
+  "updated_at": "2026-12-27T06:01:16+08:00",
   "project": "视频制作",
   "episode": "2026-001-音乐节票价刺客",
   "episode_id": "2026-001",
@@ -88,6 +88,26 @@
     "处理仓库卫生：确认总控台文件纳入版本管理；解决 GitHub 401 后在关键节点 push；同步主/子工作树状态但不要强制覆盖",
     "发布前逐项过：版权复核、口径限定、字体许可、AI 标识、1999 严肃段、片尾八拍与第 14 版混音核对、竖屏安全区"
   ],
+  "confirmed_decisions": [
+    {
+      "date": "2026-12-27",
+      "item": "Q-013 艺人出场费“500万元以上”口径",
+      "decision": "按默认保留：第 14 版原句、audio/final 与屏幕标注方式均不变（Tech星球 2026-04-01 · 受访主办方内部人士说法 · 未经合同证实；不口播来源、不点名、不放肖像）。",
+      "owner": "总控仅记录，不改任何业务文件；成片/QA 阶段由分镜与动效核对标注仍在"
+    },
+    {
+      "date": "2026-12-27",
+      "item": "Q-014 伍德斯托克海报中国大陆版权",
+      "decision": "保留海报 Woodstock_poster_grid.jpg 与 Arnold Skolnick / Wikimedia Commons 署名；不重做 s2.4/s2.5；发布前仍须按 Q-014 复核中国大陆版权（必要时用户提供法务意见）后再进入发布终审。",
+      "owner": "发布前由总控派给调研-2/素材搜集核对版权与署名，分镜与动效 QA 复核画面署名；用户发布终审"
+    },
+    {
+      "date": "2026-12-27",
+      "item": "mono 字体 OFL 合规",
+      "decision": "按默认：正式工程用 OFL 白名单等宽字体（默认 IBM Plex Mono）替换本机 Menlo，并更新许可台账；标题/字幕现有 OFL 字体不变。",
+      "owner": "重启后派给分镜与动效替换字体，素材搜集/视觉设计更新许可台账"
+    }
+  ],
   "current_stage": "2026-001-音乐节票价刺客 · 30秒小样：质感样板 v0.1/v0.2 被用户否决，暂停待用户拍板",
   "current_stage_id": "teaser_30s",
   "next_action": "暂停，等用户发话（用户表示考虑等 GPT 点数恢复再用；不勉强、不擅自生成）。重新开工前先定素材路线：AI 生成锚点风图像素材（或专业插画/建模）+ 2.5D 动效组装，禁止用 SVG 几何图元手画主体；并先读 docs/23 反面教材与 docs/16 v1.5；3D 仍只限用户拍板的 1–2 个关键镜头。",
@@ -100,9 +120,7 @@
     "素材路线：AI 生成锚点风图像素材 + 2.5D 动效 / 专业插画 / 建模（用户暂停中，考虑等 GPT 点数恢复）",
     "全片 1–2 个 3D 灰白泥塑关键镜头放哪几句（未指定前不做 3D）",
     "分镜 v6 复审：按 2D 白色等距线稿新规则复核",
-    "30 秒小样的具体范围/素材，以及是否用 GPT 协助",
-    "伍德斯托克海报中国大陆版权复核（Q-014）与 Q-013 口径人工确认",
-    "字体 mono 合规：正式工程替换为 OFL 白名单字体（样板 Menlo 为遗留）"
+    "30 秒小样的具体范围/素材，以及是否用 GPT 协助"
   ],
   "risks": [
     "工作区有未提交改动：分镜与动效（修改 0 / 未跟踪 2）",
@@ -142,8 +160,8 @@
     "name": "主工作树",
     "path": "/Users/a1/orca/projects/视频制作",
     "branch": "weever",
-    "head": "7081708",
-    "head_subject": "docs: merge old main-conversation archive into control desk",
+    "head": "3342aee",
+    "head_subject": "docs: record user decisions on Q-013, Q-014 and mono font",
     "head_note": "生成时 HEAD；提交总控台文件后会变化，以 git log -1 为准",
     "status": "分镜与动效（已提交，待用户复审）",
     "dirty": false,
@@ -492,6 +510,26 @@
       "总控只派活、收集摘要、刷新总控台；业务制作由对应子工作树完成。"
     ],
     "stage_mapping_note": "最新业务状态 state.stage=lookdev_rejected_waiting_user 属于 30秒小样阶段内的质感样板（look-dev）子步骤，因此 current_stage_id=teaser_30s 且状态 blocked；storyboard_motion 为 review_pending（v6 已交付、人工复审闸门未通过）；asset_visual 为 in_progress（素材路线待用户拍板）。",
+    "confirmed_decisions": [
+      {
+        "date": "2026-12-27",
+        "item": "Q-013 艺人出场费“500万元以上”口径",
+        "decision": "按默认保留：第 14 版原句、audio/final 与屏幕标注方式均不变（Tech星球 2026-04-01 · 受访主办方内部人士说法 · 未经合同证实；不口播来源、不点名、不放肖像）。",
+        "owner": "总控仅记录，不改任何业务文件；成片/QA 阶段由分镜与动效核对标注仍在"
+      },
+      {
+        "date": "2026-12-27",
+        "item": "Q-014 伍德斯托克海报中国大陆版权",
+        "decision": "保留海报 Woodstock_poster_grid.jpg 与 Arnold Skolnick / Wikimedia Commons 署名；不重做 s2.4/s2.5；发布前仍须按 Q-014 复核中国大陆版权（必要时用户提供法务意见）后再进入发布终审。",
+        "owner": "发布前由总控派给调研-2/素材搜集核对版权与署名，分镜与动效 QA 复核画面署名；用户发布终审"
+      },
+      {
+        "date": "2026-12-27",
+        "item": "mono 字体 OFL 合规",
+        "decision": "按默认：正式工程用 OFL 白名单等宽字体（默认 IBM Plex Mono）替换本机 Menlo，并更新许可台账；标题/字幕现有 OFL 字体不变。",
+        "owner": "重启后派给分镜与动效替换字体，素材搜集/视觉设计更新许可台账"
+      }
+    ],
     "current_stage_id": "teaser_30s",
     "stages": [
       {

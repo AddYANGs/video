@@ -782,6 +782,9 @@ def collect_all() -> Dict[str, Any]:
         for x in (pipeline.get("doc_sync_notes") or [])
         if str(x).strip()
     ]
+    confirmed_decisions = pipeline.get("confirmed_decisions")
+    if not isinstance(confirmed_decisions, list):
+        confirmed_decisions = []
 
     # 收集所有 state.json（主工作树 + 子工作树）用于判定最新状态 / 阶段不一致
     all_states: List[Dict[str, Any]] = []
@@ -982,6 +985,7 @@ def collect_all() -> Dict[str, Any]:
         "updated_at": pipeline.get("updated_at"),
         "principles": pipeline.get("principles", []),
         "stage_mapping_note": pipeline.get("stage_mapping_note"),
+        "confirmed_decisions": confirmed_decisions,
         "current_stage_id": pipeline_stage_id,
         "stages": [],
         "gates": gate_status,
@@ -1043,6 +1047,7 @@ def collect_all() -> Dict[str, Any]:
         "decision_log": pipeline.get("decision_log", []),
         "doc_sync_notes": doc_sync_notes,
         "next_step_recommendations": pipeline.get("next_step_recommendations", []),
+        "confirmed_decisions": confirmed_decisions,
         "current_stage": current_stage,
         "current_stage_id": pipeline_stage_id,
         "next_action": next_action,
@@ -1202,7 +1207,7 @@ def render_markdown(state: Dict[str, Any]) -> str:
         )
     lines.append("")
 
-    lines.append("## 四、当前待用户拍板的事项")
+    lines.append("## 四、待拍板事项与已确认决策")
     lines.append("")
     pending = state.get("pending_decisions") or []
     if pending:
@@ -1211,6 +1216,22 @@ def render_markdown(state: Dict[str, Any]) -> str:
     else:
         lines.append("- 暂无")
     lines.append("")
+    confirmed = state.get("confirmed_decisions") or []
+    if confirmed:
+        lines.append("### 已由用户拍板（记录，不再待定）")
+        for item in confirmed:
+            if isinstance(item, dict):
+                date = item.get("date") or ""
+                name = item.get("item") or ""
+                decision = item.get("decision") or ""
+                owner = item.get("owner") or ""
+                text = f"{date} · {name}：{decision}"
+                if owner:
+                    text += f"（跟进：{owner}）"
+                lines.append(f"- {text}")
+            else:
+                lines.append(f"- {item}")
+        lines.append("")
 
     lines.append("## 五、当前风险和注意事项")
     lines.append("")
