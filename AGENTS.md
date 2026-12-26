@@ -37,7 +37,8 @@
 - `scripts/sync.sh`：关键节点 pull / push 辅助脚本
 - `.gitignore`：忽略密钥、依赖、渲染输出等
 - `templates/episode/`：单期目录约定与示例
-- `components/`、`style-bible/`、`episodes/`：待建
+- [频道音乐风格规范](style-bible/music/README.md)：配乐前必读并试听第三版基准。全曲须原创，等剧本、完整旁白及字词级时间戳齐备再制作与混音。
+- `components/`、`episodes/`：待建
 
 ## 5. 工作规则
 
@@ -64,7 +65,7 @@
 ## 7. 下一步
 
 等用户在 `docs/09-待决策问题.md` 中确认 4 个关键项（平台/时长、渲染引擎、模型边界、首个样片）后：
-1. 建 `style-bible/`、`components/`、`episodes/2026-001-音乐节是怎么诞生的/`；
+1. 完善 `style-bible/`，建 `components/`、`episodes/2026-001-音乐节是怎么诞生的/`；
 2. 先跑通 HyperFrames 最小闭环（环境 smoke test）；
 3. 做 30 秒 Teaser；
 4. 再扩展为 3–5 分钟 Golden Sample。
