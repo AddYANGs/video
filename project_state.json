@@ -1,0 +1,926 @@
+{
+  "updated_at": "2026-12-27T05:39:58+08:00",
+  "project": "视频制作",
+  "episode": "2026-001-音乐节票价刺客",
+  "episode_id": "2026-001",
+  "current_stage": "2026-001-音乐节票价刺客 · 30秒小样：质感样板 v0.1/v0.2 被用户否决，暂停待用户拍板",
+  "current_stage_id": "teaser_30s",
+  "next_action": "暂停，等用户发话（用户表示考虑等 GPT 点数恢复再用；不勉强、不擅自生成）。重新开工前先定素材路线：AI 生成锚点风图像素材（或专业插画/建模）+ 2.5D 动效组装，禁止用 SVG 几何图元手画主体；并先读 docs/23 反面教材与 docs/16 v1.5；3D 仍只限用户拍板的 1–2 个关键镜头。",
+  "pending_decisions": [
+    "分镜与动效版本人工复审确认（storyboard_motion=tentatively_approved，待用户确认）",
+    "30 秒风格小样人工确认（横屏 16:9 + 竖屏 9:16 包装版）（style_teaser 未记录）；当前说明：look-dev v0.1 与 v0.2 均被用户否决；需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
+    "缺口组件人工验收后登记 components/catalog.json（components 未记录）",
+    "成片发布终审；人工确认并保留 AI 生成内容标识，禁止自动发布（publish=pending）",
+    "最新工位状态：2026-001 质感样板 v0.1/v0.2 被用户否决，暂停待用户拍板；需用户拍板后才能继续（下一步见下）"
+  ],
+  "risks": [
+    "工作区有未提交改动：分镜与动效（修改 0 / 未跟踪 2）",
+    "工作区有未提交改动：大纲（修改 0 / 未跟踪 2）",
+    "工作区有未提交改动：编剧（修改 0 / 未跟踪 5）",
+    "工作区有未提交改动：调研-2（修改 0 / 未跟踪 3）",
+    "缺少 HANDOFF.md/state.json 规范回执（状态待确认）：大纲、素材搜集、编剧、视觉设计、调研-2、配音制作、音乐制作",
+    "多处 state.json 阶段不一致（分镜与动效 stage=lookdev_rejected_waiting_user；主工作树 stage=storyboard）；以最新修改的 分镜与动效 为准，主工作树 state.json 可能未同步。",
+    "组件缺口：47 句主组件仍为缺口组件，待人工验收；5 句使用已批准组件（来源 component_gaps.md）",
+    "当前阶段阻塞：look-dev v0.1 与 v0.2 均被用户否决；需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
+    "后续阶段仍有 8 项待完成（详见 project_state.json 的 remaining_stages）",
+    "锁定文件禁止修改：script.final.md、audio/final/、claims.json、四张视觉锚点；禁止自动发布、禁止 push。",
+    "各子工位完成派活后必须更新自己工作树根目录的 HANDOFF.md（或 state.json）并 git commit；总控只维护总控台文件。"
+  ],
+  "approvals": {
+    "topic": "approved",
+    "script": "approved",
+    "audio": "approved",
+    "publish": "pending",
+    "storyboard_motion": "tentatively_approved"
+  },
+  "remaining_stages": [
+    "① 30 秒风格小样（横屏 16:9 + 竖屏 9:16 包装；方案A 0:00–0:31）",
+    "② 素材与字体定稿（真实照片/海报/实拍素材/AI示意图/字体OFL；海报中国大陆辖区版权复核；1999事故不用现场照片）",
+    "③ 工具人角色精修：灰白线稿/3D泥塑+薄荷绿工装；分层关节 rig 与动作库（s7/s10）",
+    "④ 12 个缺口组件 P0/P1 实现与人工验收（components/catalog.json），含 Three.js 等距模型库",
+    "⑤ 整片 52 句镜头制作与确定性时间轴（storyboard v6 + anchor_table + word_cues）",
+    "⑥ 音效位制作与混音（第14版旁白/音乐定稿不动，SFX 叠加）、最终字幕（横/竖两版，word_timestamps 词级同步）",
+    "⑦ 渲染工程与 QA（8Hz 几何检查/抽帧/声画同步/竖屏平台安全区/合规标注/AI标识）",
+    "⑧ 导出与平台包装（横屏主成片 1920×1080、竖屏 1080×1920、封面标题简介标签、人工终审与发布；git 远端 push 需先解决 GitHub 401）"
+  ],
+  "main_worktree": {
+    "name": "主工作树",
+    "path": "/Users/a1/orca/projects/视频制作",
+    "branch": "weever",
+    "head": "fca03bd",
+    "head_subject": "docs: add project control desk (status, pipeline, collector, handoff template, usage guide)",
+    "status": "分镜与动效（已提交，待用户复审）",
+    "dirty": false,
+    "source": "episodes/2026-001-音乐节票价刺客/state.json",
+    "summary": "2026-001 阶段：分镜与动效（已提交，待用户复审）；审批状态：topic=已通过、script=已通过、audio=已通过、publish=待定",
+    "artifacts": [
+      "episodes/2026-001-音乐节票价刺客/brief.json",
+      "episodes/2026-001-音乐节票价刺客/outline.md",
+      "episodes/2026-001-音乐节票价刺客/script.final.md",
+      "episodes/2026-001-音乐节票价刺客/script.md",
+      "episodes/2026-001-音乐节票价刺客/claims.json",
+      "episodes/2026-001-音乐节票价刺客/state.json",
+      "episodes/2026-001-音乐节票价刺客/audio/final/manifest.json",
+      "episodes/2026-001-音乐节票价刺客/audio/final/anchor_table.json",
+      "episodes/2026-001-音乐节票价刺客/audio/final/mix.mp3",
+      "episodes/2026-001-音乐节票价刺客/audio/final/",
+      "episodes/2026-001-音乐节票价刺客/script.cut02.md",
+      "episodes/2026-001-音乐节票价刺客/script.v2.md",
+      "episodes/2026-001-音乐节票价刺客/script.teaser.md",
+      "episodes/2026-001-音乐节票价刺客/script.teaser.v2.md",
+      "/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/混音试听-14/重配版/mix.wav",
+      "episodes/2026-001-音乐节票价刺客/audio/final/word_timestamps.json",
+      "episodes/2026-001-音乐节票价刺客/audio/final/voice_full.srt",
+      "episodes/2026-001-音乐节票价刺客/audio/final/对照稿.txt",
+      "docs/13-混音收尾操作手册.md",
+      "/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/版本备份/第14版",
+      "/Volumes/AddYoung_1T/视频制作/视觉设计",
+      "/Volumes/AddYoung_1T/视频制作/视觉设计/布怕万一-视觉复核.html"
+    ]
+  },
+  "worktrees": [
+    {
+      "name": "分镜与动效",
+      "path": "/Users/a1/orca/workspaces/视频制作/分镜与动效",
+      "branch": "AddYANGs/分镜与动效",
+      "head": "118fa5e",
+      "head_subject": "docs: lock subtitle text rule (no punctuation in subtitle band; filter at display layer only)",
+      "commit_time": "2026-12-27T05:02:39+08:00",
+      "tags": {
+        "gpt-v6": "87bd73b"
+      },
+      "responsibility": "分镜、动效、组件与成片制作",
+      "status": "质感样板 v0.1/v0.2 被用户否决，暂停待用户拍板；状态待确认（工作区有未提交改动）",
+      "summary": "2026-001 阶段：质感样板 v0.1/v0.2 被用户否决，暂停待用户拍板；审批状态：topic=已通过、script=已通过、audio=已通过、publish=待定、storyboard_motion=暂定通过（待确认）",
+      "artifacts": [
+        "episodes/2026-001-音乐节票价刺客/brief.json",
+        "episodes/2026-001-音乐节票价刺客/outline.md",
+        "episodes/2026-001-音乐节票价刺客/script.final.md",
+        "episodes/2026-001-音乐节票价刺客/script.md",
+        "episodes/2026-001-音乐节票价刺客/claims.json",
+        "episodes/2026-001-音乐节票价刺客/storyboard.json",
+        "episodes/2026-001-音乐节票价刺客/storyboard.review.md",
+        "episodes/2026-001-音乐节票价刺客/component_gaps.md",
+        "episodes/2026-001-音乐节票价刺客/state.json",
+        "episodes/2026-001-音乐节票价刺客/audio/final/manifest.json",
+        "episodes/2026-001-音乐节票价刺客/audio/final/anchor_table.json",
+        "episodes/2026-001-音乐节票价刺客/audio/final/mix.mp3",
+        "episodes/2026-001-音乐节票价刺客/previews/",
+        "episodes/2026-001-音乐节票价刺客/lookdev/",
+        "episodes/2026-001-音乐节票价刺客/audio/final/",
+        "episodes/2026-001-音乐节票价刺客/script.cut02.md",
+        "episodes/2026-001-音乐节票价刺客/script.v2.md",
+        "episodes/2026-001-音乐节票价刺客/script.teaser.md",
+        "episodes/2026-001-音乐节票价刺客/script.teaser.v2.md",
+        "/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/混音试听-14/重配版/mix.wav",
+        "episodes/2026-001-音乐节票价刺客/audio/final/word_timestamps.json",
+        "episodes/2026-001-音乐节票价刺客/audio/final/voice_full.srt",
+        "episodes/2026-001-音乐节票价刺客/audio/final/对照稿.txt",
+        "docs/13-混音收尾操作手册.md",
+        "/Volumes/AddYoung_1T/视频制作/配音/2026-001-音乐节票价刺客/版本备份/第14版",
+        "/Volumes/AddYoung_1T/视频制作/视觉设计",
+        "/Volumes/AddYoung_1T/视频制作/视觉设计/布怕万一-视觉复核.html",
+        "episodes/2026-001-音乐节票价刺客/tasks/T-2026-001-storyboard.md",
+        "docs/14-动效与效果资产库手册.md",
+        "/Volumes/AddYoung_1T/视频制作/动效资产库",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/previews/分镜v4动效预览-深黑网格等距3D.html",
+        "/Volumes/AddYoung_1T/视频制作/素材库/2026-001-音乐节票价刺客/图片/Woodstock_poster.jpg",
+        "/Volumes/AddYoung_1T/视频制作/素材库/2026-001-音乐节票价刺客/图片/Woodstock_poster_stylized.jpg",
+        "docs/15-文案效果匹配与30秒小样方案.md",
+        "/Volumes/AddYoung_1T/视频制作/动效资产库/组件目录.md",
+        "/Volumes/AddYoung_1T/视频制作/动效资产库/libs/three/three.module.min.js",
+        "docs/16-视觉风格锚定与统一规范.md",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/docs/assets/style-anchors/（锚点01–04）",
+        "/Volumes/AddYoung_1T/视频制作/素材库/2026-001-音乐节票价刺客/图片/Woodstock_poster_grid.jpg",
+        "docs/16-视觉风格锚定与统一规范.md §2.6（复古 CRT 实拍窗保留）",
+        "docs/16-视觉风格锚定与统一规范.md §7（标注极小/靠边/低调",
+        "删除虚构类免责声明）",
+        "docs/16-视觉风格锚定与统一规范.md §二·补 配色系统",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/previews/配色方案对比-薄荷绿副色.html",
+        "docs/17-竖屏9x16包装规范.md",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/previews/分镜v4-竖屏9x16预览.html",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/previews",
+        "docs/18-HyperFrames安装与冒烟测试记录.md",
+        "episodes/2026-001-音乐节票价刺客/tasks/T-2026-001-storyboard-gpt-pass.md",
+        "episodes/2026-001-音乐节票价刺客/previews/v6-timing.js",
+        "v6（style_bible_version 0.3.0，52 句，185 个词级触发点）",
+        "docs/21-质感样板v0.1记录.md",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/lookdev/out/lookdev_s1_1_1080p_withmix.mp4",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/lookdev/out/lookdev_s7_hotdog_1080p.mp4",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/lookdev",
+        "/Volumes/AddYoung_1T/视频制作/视觉设计/质感样板-v0.1/",
+        "rejected_2026-12-27（方向错误：全片 3D 泥塑 + 3D 粘土工具人",
+        "仅保留作过程档案，不得作为资产底版或风格依据）",
+        "docs/16-视觉风格锚定与统一规范.md（v1.5，2026-12-27 纠偏）",
+        "/Volumes/AddYoung_1T/视频制作/视觉设计/角色档案/齐刘海小孩-v1/（以 01-正面定稿.png 为准，2D 手绘平涂+墨线）",
+        "episodes/2026-001-音乐节票价刺客/versions/GPT修改版-v6/（原样备份 GPT v6 交付物",
+        "git tag gpt-v6 = 87bd73b",
+        "外置盘 版本备份/GPT修改版-v6/）",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/lookdev/v0.2",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/lookdev/v0.2/out/lookdev_v0.2_s9_4_1080p_withmix.mp4",
+        "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/lookdev/v0.2/out/lookdev_v0_2_s10_1_1080p_withmix.mp4",
+        "/Volumes/AddYoung_1T/视频制作/视觉设计/质感样板-v0.2/",
+        "docs/22-质感样板v0.2记录.md",
+        "rejected_2026-12-27（用户反馈：硬币像空环/认不出/位置怪、两个托盘像莫名方框、工具人手臂生硬",
+        "根因：SVG 几何图元手画主体冒充插画 + 单张正面角色图硬切手臂",
+        "仅作反面档案）",
+        "docs/23-反面教材与用户反馈记录.md",
+        "docs/assets/review/",
+        "docs/16-视觉风格锚定与统一规范.md §二·补（字幕文本一律不放标点符号",
+        "仅字幕显示层过滤，原文/音频/时间表不改）"
+      ],
+      "pending": [
+        "publish 待人工终审/确认",
+        "storyboard_motion 暂定通过，待用户复审确认"
+      ],
+      "risks": [
+        "工作区有未提交改动：修改 0 / 未跟踪 2 项（episodes/2026-001-音乐节票价刺客/audio/试听-布怕万一/、episodes/2026-001-音乐节票价刺客/lookdev/hyperframes.json）"
+      ],
+      "next_action": "暂停，等用户发话（用户表示考虑等 GPT 点数恢复再用；不勉强、不擅自生成）。重新开工前先定素材路线：AI 生成锚点风图像素材（或专业插画/建模）+ 2.5D 动效组装，禁止用 SVG 几何图元手画主体；并先读 docs/23 反面教材与 docs/16 v1.5；3D 仍只限用户拍板的 1–2 个关键镜头。",
+      "blocking": "等待用户拍板",
+      "dirty": true,
+      "modified_count": 0,
+      "untracked_count": 2,
+      "source": "episodes/2026-001-音乐节票价刺客/state.json",
+      "updated_at": "2026-12-27"
+    },
+    {
+      "name": "大纲",
+      "path": "/Users/a1/orca/workspaces/视频制作/大纲",
+      "branch": "YJH/大纲",
+      "head": "dfabcba",
+      "head_subject": "episode 2026-001: lock topic brief",
+      "commit_time": "2026-12-25T20:24:37+08:00",
+      "tags": {},
+      "responsibility": "选题、结构与大纲",
+      "status": "已有产物、待补回执；状态待确认（工作区有未提交改动；缺少 HANDOFF.md/state.json）",
+      "summary": "工作树内有产物 2 项：episodes/2026-001-音乐节票价刺客/brief.json、episodes/2026-001-音乐节票价刺客/outline.md；无 HANDOFF/state 回执，详情待补充。",
+      "artifacts": [
+        "episodes/2026-001-音乐节票价刺客/brief.json",
+        "episodes/2026-001-音乐节票价刺客/outline.md"
+      ],
+      "pending": [
+        "缺少 HANDOFF.md/state.json 回执，需补规范回执"
+      ],
+      "risks": [
+        "工作区有未提交改动：修改 0 / 未跟踪 2 项（episodes/2026-001-音乐节票价刺客/outline.md、episodes/2026-001-音乐节票价刺客/tasks/）",
+        "缺少 HANDOFF.md 与 state.json 回执，状态待确认"
+      ],
+      "next_action": "参考最近任务回执：拍板已闭合，可把本大纲交旁白稿工位：按 s1–s12 写成逐句旁白并挂锚点；旁白稿不得超出本大纲的证据与限定词，需要新细节时先补事实台账。 旁白稿开始前，优先补 D-02、D-19、D-12、D-03；D-06 已接受部分回答，不影响开工，可作为后续增强。",
+      "blocking": "未提交改动待确认",
+      "dirty": true,
+      "modified_count": 0,
+      "untracked_count": 2,
+      "source": "git",
+      "updated_at": "2026-12-25T20:24:37+08:00"
+    },
+    {
+      "name": "素材搜集",
+      "path": "/Users/a1/orca/workspaces/视频制作/素材搜集",
+      "branch": "YJH/素材搜集",
+      "head": "e395009",
+      "head_subject": "docs: add glossary and require Chinese explanations for terms",
+      "commit_time": "2026-12-25T19:56:46+08:00",
+      "tags": {},
+      "responsibility": "素材搜集与许可台账",
+      "status": "待补充；状态待确认（缺少 HANDOFF.md/state.json）",
+      "summary": "工作树内未发现本期 HANDOFF/state/产物记录，状态待补充。",
+      "artifacts": [],
+      "pending": [
+        "缺少 HANDOFF.md/state.json 回执，需补规范回执"
+      ],
+      "risks": [
+        "缺少 HANDOFF.md 与 state.json 回执，状态待确认"
+      ],
+      "next_action": "待补充（请该工位更新 HANDOFF.md）",
+      "blocking": "缺少规范回执",
+      "dirty": false,
+      "modified_count": 0,
+      "untracked_count": 0,
+      "source": "git",
+      "updated_at": "2026-12-25T19:56:46+08:00"
+    },
+    {
+      "name": "编剧",
+      "path": "/Users/a1/orca/workspaces/视频制作/编剧",
+      "branch": "YJH/编剧",
+      "head": "dfabcba",
+      "head_subject": "episode 2026-001: lock topic brief",
+      "commit_time": "2026-12-25T20:24:37+08:00",
+      "tags": {},
+      "responsibility": "文案与旁白稿",
+      "status": "已有产物、待补回执；状态待确认（工作区有未提交改动；缺少 HANDOFF.md/state.json）",
+      "summary": "工作树内有产物 2 项：episodes/2026-001-音乐节票价刺客/brief.json、episodes/2026-001-音乐节票价刺客/script.md；无 HANDOFF/state 回执，详情待补充。",
+      "artifacts": [
+        "episodes/2026-001-音乐节票价刺客/brief.json",
+        "episodes/2026-001-音乐节票价刺客/script.md"
+      ],
+      "pending": [
+        "缺少 HANDOFF.md/state.json 回执，需补规范回执"
+      ],
+      "risks": [
+        "工作区有未提交改动：修改 0 / 未跟踪 5 项（episodes/2026-001-音乐节票价刺客/script.md、episodes/2026-001-音乐节票价刺客/script.teaser.md、episodes/2026-001-音乐节票价刺客/script.teaser.v2.md、episodes/2026-001-音乐节票价刺客/script.v2.md、episodes/2026-001-音乐节票价刺客/tasks/）",
+        "缺少 HANDOFF.md 与 state.json 回执，状态待确认"
+      ],
+      "next_action": "待补充（请该工位更新 HANDOFF.md）",
+      "blocking": "未提交改动待确认",
+      "dirty": true,
+      "modified_count": 0,
+      "untracked_count": 5,
+      "source": "git",
+      "updated_at": "2026-12-25T20:24:37+08:00"
+    },
+    {
+      "name": "视觉设计",
+      "path": "/Users/a1/orca/workspaces/视频制作/视觉设计",
+      "branch": "YJH/视觉设计",
+      "head": "e395009",
+      "head_subject": "docs: add glossary and require Chinese explanations for terms",
+      "commit_time": "2026-12-25T19:56:46+08:00",
+      "tags": {},
+      "responsibility": "视觉风格与角色资产",
+      "status": "待补充；状态待确认（缺少 HANDOFF.md/state.json）",
+      "summary": "工作树内未发现本期 HANDOFF/state/产物记录，状态待补充。",
+      "artifacts": [],
+      "pending": [
+        "缺少 HANDOFF.md/state.json 回执，需补规范回执"
+      ],
+      "risks": [
+        "缺少 HANDOFF.md 与 state.json 回执，状态待确认"
+      ],
+      "next_action": "待补充（请该工位更新 HANDOFF.md）",
+      "blocking": "缺少规范回执",
+      "dirty": false,
+      "modified_count": 0,
+      "untracked_count": 0,
+      "source": "git",
+      "updated_at": "2026-12-25T19:56:46+08:00"
+    },
+    {
+      "name": "调研-2",
+      "path": "/Users/a1/orca/workspaces/视频制作/调研-2",
+      "branch": "YJH/调研-2",
+      "head": "dfabcba",
+      "head_subject": "episode 2026-001: lock topic brief",
+      "commit_time": "2026-12-25T20:24:37+08:00",
+      "tags": {},
+      "responsibility": "事实核查与来源台账",
+      "status": "已有产物、待补回执；状态待确认（工作区有未提交改动；缺少 HANDOFF.md/state.json）",
+      "summary": "工作树内有产物 2 项：episodes/2026-001-音乐节票价刺客/brief.json、episodes/2026-001-音乐节票价刺客/claims.json；无 HANDOFF/state 回执，详情待补充。",
+      "artifacts": [
+        "episodes/2026-001-音乐节票价刺客/brief.json",
+        "episodes/2026-001-音乐节票价刺客/claims.json"
+      ],
+      "pending": [
+        "缺少 HANDOFF.md/state.json 回执，需补规范回执"
+      ],
+      "risks": [
+        "工作区有未提交改动：修改 0 / 未跟踪 3 项（episodes/2026-001-音乐节票价刺客/claims.json、episodes/2026-001-音乐节票价刺客/sources/、episodes/2026-001-音乐节票价刺客/tasks/）",
+        "缺少 HANDOFF.md 与 state.json 回执，状态待确认"
+      ],
+      "next_action": "待补充（请该工位更新 HANDOFF.md）",
+      "blocking": "未提交改动待确认",
+      "dirty": true,
+      "modified_count": 0,
+      "untracked_count": 3,
+      "source": "git",
+      "updated_at": "2026-12-25T20:24:37+08:00"
+    },
+    {
+      "name": "配音制作",
+      "path": "/Users/a1/orca/workspaces/视频制作/配音制作",
+      "branch": "AddYANGs/配音制作",
+      "head": "e395009",
+      "head_subject": "docs: add glossary and require Chinese explanations for terms",
+      "commit_time": "2026-12-25T19:56:46+08:00",
+      "tags": {},
+      "responsibility": "配音、时间轴与混音",
+      "status": "待补充；状态待确认（缺少 HANDOFF.md/state.json）",
+      "summary": "工作树内未发现本期 HANDOFF/state/产物记录，状态待补充。",
+      "artifacts": [],
+      "pending": [
+        "缺少 HANDOFF.md/state.json 回执，需补规范回执"
+      ],
+      "risks": [
+        "缺少 HANDOFF.md 与 state.json 回执，状态待确认"
+      ],
+      "next_action": "待补充（请该工位更新 HANDOFF.md）",
+      "blocking": "缺少规范回执",
+      "dirty": false,
+      "modified_count": 0,
+      "untracked_count": 0,
+      "source": "git",
+      "updated_at": "2026-12-25T19:56:46+08:00"
+    },
+    {
+      "name": "音乐制作",
+      "path": "/Users/a1/orca/workspaces/视频制作/音乐制作",
+      "branch": "YJH/音乐制作",
+      "head": "2de788a",
+      "head_subject": "建立布怕万一频道原创配乐规范并归档第三版参考小样",
+      "commit_time": "2026-12-26T15:27:40+08:00",
+      "tags": {},
+      "responsibility": "配乐与音效",
+      "status": "已有产物、待补回执；状态待确认（缺少 HANDOFF.md/state.json）",
+      "summary": "工作树内有产物 4 项：style-bible/、style-bible/music/、style-bible/music/03/README.md、style-bible/music/README.md；无 HANDOFF/state 回执，详情待补充。",
+      "artifacts": [
+        "style-bible/",
+        "style-bible/music/",
+        "style-bible/music/03/README.md",
+        "style-bible/music/README.md"
+      ],
+      "pending": [
+        "缺少 HANDOFF.md/state.json 回执，需补规范回执"
+      ],
+      "risks": [
+        "缺少 HANDOFF.md 与 state.json 回执，状态待确认"
+      ],
+      "next_action": "待补充（请该工位更新 HANDOFF.md）",
+      "blocking": "缺少规范回执",
+      "dirty": false,
+      "modified_count": 0,
+      "untracked_count": 0,
+      "source": "git",
+      "updated_at": "2026-12-26T15:27:40+08:00"
+    }
+  ],
+  "pipeline": {
+    "source": "pipeline.json",
+    "version": "1.0",
+    "updated_at": "2026-12-27",
+    "principles": [
+      "阶段严格按顺序推进；人工闸门未通过不得自动进入下一阶段。",
+      "锚点驱动：所有时间从 anchor_table.json / word_timestamps.json 解析，禁止手写秒数。",
+      "锁定文件不可改：script.final.md、audio/final/、claims.json、四张视觉锚点。",
+      "不自动发布、不自动 push；发布前必须人工终审并保留 AI 生成内容标识。",
+      "总控只派活、收集摘要、刷新总控台；业务制作由对应子工作树完成。"
+    ],
+    "current_stage_id": "teaser_30s",
+    "stages": [
+      {
+        "id": "topic",
+        "order": 1,
+        "name": "选题",
+        "status": "done",
+        "owners": [
+          "大纲"
+        ],
+        "inputs": [
+          "选题想法 / 原始素材",
+          "docs/06-内容与风格系统.md",
+          "docs/08-风险与合规.md"
+        ],
+        "outputs": [
+          "episodes/<episode>/brief.json（选题角度、目标平台/时长、风险）"
+        ],
+        "auto_acceptance": [
+          "brief.json 存在且为合法 JSON",
+          "包含选题角度、目标平台、目标时长、风险与待核事项",
+          "人工闸门 topic 状态为 approved"
+        ],
+        "requires_human": true,
+        "approval_key": "topic",
+        "human_gate": "选题角度与 brief 需用户确认（AGENTS 三道人工闸门之一）",
+        "next": "fact_script",
+        "runtime_status": "done",
+        "approval": "approved"
+      },
+      {
+        "id": "fact_script",
+        "order": 2,
+        "name": "事实与脚本",
+        "status": "done",
+        "owners": [
+          "调研-2",
+          "编剧",
+          "大纲"
+        ],
+        "inputs": [
+          "brief.json",
+          "outline.md",
+          "来源快照与检索记录"
+        ],
+        "outputs": [
+          "episodes/<episode>/claims.json（事实台账）",
+          "episodes/<episode>/script.final.md（唯一现行定稿脚本）",
+          "episodes/<episode>/tasks/*.result.md（工位回执）"
+        ],
+        "auto_acceptance": [
+          "claims.json 为合法 JSON、编号唯一、每条含来源 URL/引文/快照",
+          "script.final.md 的每个 [[sN]] 在 claims.json 中有证据映射或标记为评论/固定表述",
+          "定稿脚本句子数量与 anchor_table.json 一致（当前 52 句）",
+          "script.final.md 与 claims.json 的 SHA256 与 audio/final/manifest.json 一致"
+        ],
+        "requires_human": true,
+        "approval_key": "script",
+        "human_gate": "事实台账、脚本、笑点与限定语需用户确认；通过后锁定为 script.final 与 claims",
+        "next": "storyboard_motion",
+        "runtime_status": "done",
+        "approval": "approved"
+      },
+      {
+        "id": "storyboard_motion",
+        "order": 3,
+        "name": "分镜与动效",
+        "status": "done",
+        "owners": [
+          "分镜与动效"
+        ],
+        "inputs": [
+          "script.final.md",
+          "claims.json",
+          "audio/final/anchor_table.json",
+          "audio/final/word_timestamps.json",
+          "docs/16-视觉风格锚定与统一规范.md 与四张视觉锚点",
+          "schemas/storyboard.schema.json"
+        ],
+        "outputs": [
+          "storyboard.json（逐句分镜契约）",
+          "storyboard.review.md（逐句评审表）",
+          "component_gaps.md（缺口组件清单与验收条件）",
+          "docs/15-文案效果匹配与30秒小样方案.md",
+          "docs/17-竖屏9x16包装规范.md",
+          "横竖屏概念预览 HTML"
+        ],
+        "auto_acceptance": [
+          "python3 scripts/validate_storyboard.py 通过",
+          "镜头逐句对齐 script.final.md，不增不减、锚点编号一致",
+          "词级触发点可在 word_timestamps.json / anchor_table.json 中解析",
+          "不手写秒数，渲染时间锚点驱动",
+          "视觉仅使用锁定色板、字体白名单与四张视觉锚点，不出现废弃风格",
+          "用户复审确认分镜版本（当前 v6，commit 87bd73b / tag gpt-v6）"
+        ],
+        "requires_human": true,
+        "approval_key": "storyboard_motion",
+        "human_gate": "分镜与动效版本需用户复审确认后再进入小样制作",
+        "next": "asset_visual",
+        "runtime_status": "done",
+        "approval": "tentatively_approved"
+      },
+      {
+        "id": "asset_visual",
+        "order": 4,
+        "name": "素材与视觉",
+        "status": "in_progress",
+        "owners": [
+          "素材搜集",
+          "视觉设计"
+        ],
+        "inputs": [
+          "storyboard.json",
+          "claims.json",
+          "docs/16-视觉风格锚定与统一规范.md 与四张视觉锚点",
+          "docs/23-反面教材与用户反馈记录.md"
+        ],
+        "outputs": [
+          "素材清单与许可台账（外置盘）",
+          "字体清单（OFL 白名单）",
+          "角色档案 v1（2D 手绘平涂 + 墨线）",
+          "视觉风格锚点与视觉复核页"
+        ],
+        "auto_acceptance": [
+          "每个素材记录来源、许可、是否示意，动态影像优先",
+          "字体仅使用 OFL 白名单",
+          "1999 年事故段不使用现场影像",
+          "海报版权按 claims.json 相关待核项复核",
+          "主体素材来自真实图像/插画/建模资产，不用 SVG 几何图元从零画主体"
+        ],
+        "requires_human": false,
+        "approval_key": null,
+        "human_gate": null,
+        "next": "audio_music",
+        "runtime_status": "in_progress"
+      },
+      {
+        "id": "audio_music",
+        "order": 5,
+        "name": "配音与音乐",
+        "status": "done",
+        "owners": [
+          "配音制作",
+          "音乐制作"
+        ],
+        "inputs": [
+          "script.final.md（第 14 版）",
+          "audio/final/anchor_table.json",
+          "docs/13-混音收尾操作手册.md",
+          "style-bible/music/README.md（频道配乐规范）"
+        ],
+        "outputs": [
+          "episodes/<episode>/audio/final/mix.mp3",
+          "episodes/<episode>/audio/final/mix.wav（外置盘/本地归档，不入库）",
+          "episodes/<episode>/audio/final/manifest.json",
+          "episodes/<episode>/audio/final/anchor_table.json",
+          "episodes/<episode>/audio/final/word_timestamps.json"
+        ],
+        "auto_acceptance": [
+          "audio/final/manifest.json status 为 approved_final",
+          "句数与总时长与 script.final.md、anchor_table.json 一致",
+          "manifest 中锁定文件 SHA256 校验通过",
+          "音效尚未加入，待分镜时间点确认后按许可台账叠加"
+        ],
+        "requires_human": true,
+        "approval_key": "audio",
+        "human_gate": "旁白与混音版本需用户试听确认（第 14 版已 approved）",
+        "next": "teaser_30s",
+        "runtime_status": "done",
+        "approval": "approved"
+      },
+      {
+        "id": "teaser_30s",
+        "order": 6,
+        "name": "30秒小样",
+        "status": "blocked",
+        "owners": [
+          "分镜与动效"
+        ],
+        "support_owners": [
+          "素材搜集",
+          "视觉设计",
+          "配音制作",
+          "音乐制作"
+        ],
+        "inputs": [
+          "分镜 v6（storyboard.json / anchor_table.json / word_timestamps.json）",
+          "第 14 版定稿混音 audio/final/mix.mp3",
+          "视觉风格锚点、角色档案 v1 与素材/字体清单"
+        ],
+        "outputs": [
+          "横屏 16:9 30 秒小样（含音频）",
+          "竖屏 9:16 包装版 30 秒小样（A/B/C 模板与平台安全区）",
+          "小样验收记录与用户确认结论"
+        ],
+        "auto_acceptance": [
+          "横竖两版均可播放，1080p / 30fps，音频取自第 14 版定稿混音",
+          "时间完全由 anchor_table.json / word_timestamps.json 驱动，不手写秒数",
+          "主体素材为真实插画/图像/建模资产，禁止再用 SVG 几何图元从零画主体",
+          "字幕带显示层无标点，薄荷绿单点高亮，横竖平台安全区通过",
+          "用户人工确认风格方向后，才允许扩展为整片与组件批量实现"
+        ],
+        "requires_human": true,
+        "approval_key": "style_teaser",
+        "human_gate": "风格小样（横屏 16:9 + 竖屏 9:16 包装版）必须经用户人工确认",
+        "notes": "当前阻塞：look-dev v0.1 与 v0.2 均被用户否决；需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
+        "next": "components",
+        "runtime_status": "blocked",
+        "approval": "未记录"
+      },
+      {
+        "id": "components",
+        "order": 7,
+        "name": "组件实现",
+        "status": "pending",
+        "owners": [
+          "分镜与动效"
+        ],
+        "inputs": [
+          "component_gaps.md（12 类缺口组件，47 句待验收）",
+          "storyboard.json",
+          "docs/14-动效与效果资产库手册.md",
+          "docs/16-视觉风格锚定与统一规范.md"
+        ],
+        "outputs": [
+          "components/catalog.json（仅登记经人工验收的 approved 组件）",
+          "12 类缺口组件 P0/P1 实现与验收记录",
+          "许可台账更新"
+        ],
+        "auto_acceptance": [
+          "47 句待验收组件全部实现，或经用户批准按退化方案替代",
+          "每个组件通过横竖取景、词级定位、暂停重播一致性",
+          "每秒 8 次几何检查（重叠/出框/遮挡/低对比/小字）通过",
+          "组件登记前经人工验收并写入 components/catalog.json",
+          "只使用已登记 OFL 字体与许可台账内资产"
+        ],
+        "requires_human": true,
+        "approval_key": "components",
+        "human_gate": "新组件与组件库变更需人工验收后登记",
+        "next": "full_production",
+        "runtime_status": "pending",
+        "approval": "未记录"
+      },
+      {
+        "id": "full_production",
+        "order": 8,
+        "name": "整片制作",
+        "status": "pending",
+        "owners": [
+          "分镜与动效"
+        ],
+        "inputs": [
+          "通过验收的组件库与素材",
+          "storyboard.json v6",
+          "audio/final/mix.mp3 与 anchor_table.json",
+          "字幕与来源标注规则"
+        ],
+        "outputs": [
+          "整片渲染工程（代码与元数据，不入库大视频）",
+          "横屏主成片 1920×1080",
+          "竖屏 1080×1920 包装版",
+          "音效层与最终混音（不改第 14 版旁白/配乐定稿）"
+        ],
+        "auto_acceptance": [
+          "52 句镜头全部完成，无遗漏或跳句",
+          "时间轴完全锚点驱动，renderer 无关，不把事实/文案写死进渲染代码",
+          "字幕逐词同步，显示层无标点",
+          "未修改 script.final.md、audio/final/、claims.json、四张视觉锚点"
+        ],
+        "requires_human": false,
+        "approval_key": null,
+        "human_gate": null,
+        "next": "qa",
+        "runtime_status": "pending"
+      },
+      {
+        "id": "qa",
+        "order": 9,
+        "name": "QA",
+        "status": "pending",
+        "owners": [
+          "分镜与动效"
+        ],
+        "inputs": [
+          "整片渲染输出",
+          "storyboard.json / component_gaps.md",
+          "许可台账与发布标注清单"
+        ],
+        "outputs": [
+          "QA 报告（检查项、结果、剩余风险）",
+          "8Hz 几何检查记录、抽帧与声画同步记录"
+        ],
+        "auto_acceptance": [
+          "schema / validator / lint 全部通过",
+          "每秒 8 次几何检查通过（重叠/出框/遮挡/低对比/小字）",
+          "抽帧检查与声画同步校验通过",
+          "竖屏平台安全区与遮挡检查通过",
+          "风格色板/字体/禁用词检查、AI 标识与来源标注齐全"
+        ],
+        "requires_human": false,
+        "approval_key": null,
+        "human_gate": null,
+        "next": "publish",
+        "runtime_status": "pending"
+      },
+      {
+        "id": "publish",
+        "order": 10,
+        "name": "发布",
+        "status": "pending",
+        "owners": [
+          "总控",
+          "用户"
+        ],
+        "inputs": [
+          "QA 通过报告",
+          "横屏与竖屏成片",
+          "封面、标题、简介、标签",
+          "许可台账与 AI 标识"
+        ],
+        "outputs": [
+          "用户人工终审记录",
+          "发布包（成片 + 元数据 + 合规标注）"
+        ],
+        "auto_acceptance": [
+          "用户人工终审明确通过",
+          "必须勾选/标注“含有AI生成内容”",
+          "发布前版权与许可复核完成",
+          "不自动发布、不自动 push"
+        ],
+        "requires_human": true,
+        "approval_key": "publish",
+        "human_gate": "发布终审必须由用户人工确认，禁止自动发布",
+        "next": null,
+        "runtime_status": "pending",
+        "approval": "pending"
+      }
+    ],
+    "gates": [
+      {
+        "id": "gate_topic",
+        "stage_id": "topic",
+        "approval_key": "topic",
+        "description": "选题角度与 brief 人工确认",
+        "required": true,
+        "approval": "approved",
+        "passed": true
+      },
+      {
+        "id": "gate_script",
+        "stage_id": "fact_script",
+        "approval_key": "script",
+        "description": "事实台账 + 定稿脚本人工确认（锁定后不得修改）",
+        "required": true,
+        "approval": "approved",
+        "passed": true
+      },
+      {
+        "id": "gate_storyboard",
+        "stage_id": "storyboard_motion",
+        "approval_key": "storyboard_motion",
+        "description": "分镜与动效版本人工复审确认",
+        "required": true,
+        "approval": "tentatively_approved",
+        "passed": false
+      },
+      {
+        "id": "gate_audio",
+        "stage_id": "audio_music",
+        "approval_key": "audio",
+        "description": "旁白与混音试听人工确认（第 14 版已通过）",
+        "required": true,
+        "approval": "approved",
+        "passed": true
+      },
+      {
+        "id": "gate_teaser",
+        "stage_id": "teaser_30s",
+        "approval_key": "style_teaser",
+        "description": "30 秒风格小样人工确认（横屏 16:9 + 竖屏 9:16 包装版）",
+        "required": true,
+        "approval": "未记录",
+        "passed": false
+      },
+      {
+        "id": "gate_components",
+        "stage_id": "components",
+        "approval_key": "components",
+        "description": "缺口组件人工验收后登记 components/catalog.json",
+        "required": true,
+        "approval": "未记录",
+        "passed": false
+      },
+      {
+        "id": "gate_publish",
+        "stage_id": "publish",
+        "approval_key": "publish",
+        "description": "成片发布终审；人工确认并保留 AI 生成内容标识，禁止自动发布",
+        "required": true,
+        "approval": "pending",
+        "passed": false
+      }
+    ],
+    "approvals": {
+      "topic": "approved",
+      "script": "approved",
+      "audio": "approved",
+      "publish": "pending",
+      "storyboard_motion": "tentatively_approved"
+    }
+  },
+  "locked_files": {
+    "checked": true,
+    "ok": true,
+    "manifest": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/audio/final/manifest.json",
+    "version": "v14",
+    "status": "approved_final",
+    "duration_sec": 204.717625,
+    "line_count": 52,
+    "files": [
+      {
+        "name": "audio_mp3",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/audio/final/mix.mp3",
+        "expected": "b6e1bd7fd09bf957376ebccf61f66776507e723835b38239e6969ba26f7dc209",
+        "exists": true,
+        "actual": "b6e1bd7fd09bf957376ebccf61f66776507e723835b38239e6969ba26f7dc209",
+        "match": true,
+        "status": "ok"
+      },
+      {
+        "name": "audio_wav",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/audio/final/mix.wav",
+        "expected": "98be4fabc799a585430adabebbccd7f5de8e2123ae32a29954571cf8c05bac57",
+        "exists": true,
+        "actual": "98be4fabc799a585430adabebbccd7f5de8e2123ae32a29954571cf8c05bac57",
+        "match": true,
+        "status": "ok"
+      },
+      {
+        "name": "script",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/script.final.md",
+        "expected": "414a1a7a95794e2fa2434f5d398d23f06cc87e88e3ba0fcf74e01082fb4ae293",
+        "exists": true,
+        "actual": "414a1a7a95794e2fa2434f5d398d23f06cc87e88e3ba0fcf74e01082fb4ae293",
+        "match": true,
+        "status": "ok"
+      },
+      {
+        "name": "claims",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/claims.json",
+        "expected": "8c418b12c197d8e473df607751093e139964c99e78160ebe2f3760e86238bfdd",
+        "exists": true,
+        "actual": "8c418b12c197d8e473df607751093e139964c99e78160ebe2f3760e86238bfdd",
+        "match": true,
+        "status": "ok"
+      },
+      {
+        "name": "anchor_table",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/audio/final/anchor_table.json",
+        "expected": "ea00601cda7b5533b4c113839be6e6da4d58a6f97174e5d2ffce1b866758f0d9",
+        "exists": true,
+        "actual": "ea00601cda7b5533b4c113839be6e6da4d58a6f97174e5d2ffce1b866758f0d9",
+        "match": true,
+        "status": "ok"
+      },
+      {
+        "name": "word_timestamps",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/audio/final/word_timestamps.json",
+        "expected": "77ee8d94edb6eb0198243b2725da841e82939d7109d3424828c13d2c9d4d6d31",
+        "exists": true,
+        "actual": "77ee8d94edb6eb0198243b2725da841e82939d7109d3424828c13d2c9d4d6d31",
+        "match": true,
+        "status": "ok"
+      },
+      {
+        "name": "srts",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/audio/final/voice_full.srt",
+        "expected": "d7de5d31c7b9418c95a4187ac16c48992a92955b62c9f0e781b1847cd6c806a5",
+        "exists": true,
+        "actual": "d7de5d31c7b9418c95a4187ac16c48992a92955b62c9f0e781b1847cd6c806a5",
+        "match": true,
+        "status": "ok"
+      },
+      {
+        "name": "对照稿",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/audio/final/对照稿.txt",
+        "expected": "7a0d3140b97545bfdbc53337ec7ef0b26eacb2d70a4bd474b889216086ff427d",
+        "exists": true,
+        "actual": "7a0d3140b97545bfdbc53337ec7ef0b26eacb2d70a4bd474b889216086ff427d",
+        "match": true,
+        "status": "ok"
+      },
+      {
+        "name": "mix_cues",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/audio/final/mix_cues.json",
+        "expected": "00498acf0adc84b7c1199c1490f73e59e8f7f8b5741a8d9556de22aa18aba334",
+        "exists": true,
+        "actual": "00498acf0adc84b7c1199c1490f73e59e8f7f8b5741a8d9556de22aa18aba334",
+        "match": true,
+        "status": "ok"
+      }
+    ]
+  },
+  "component_gaps": {
+    "path": "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/component_gaps.md",
+    "pending_components": 47,
+    "approved_components": 5,
+    "note": "沿用任务书的 12 类缺口与 3 类已批准组件。52 句主组件分配不变，47 句待验收，5 句使用已批准组件。本轮只调整镜头行为和验收条件，不新增库或素材。统计以 [分镜](storyboard.json) 的主组件为准，嵌套使用不重复计数。"
+  },
+  "scan": {
+    "main_worktree": "/Users/a1/orca/projects/视频制作",
+    "workspaces_dir": "/Users/a1/orca/workspaces/视频制作",
+    "worktree_count": 8,
+    "state_files": [
+      {
+        "worktree": "分镜与动效",
+        "path": "/Users/a1/orca/workspaces/视频制作/分镜与动效/episodes/2026-001-音乐节票价刺客/state.json",
+        "stage": "lookdev_rejected_waiting_user",
+        "updated_at": "2026-12-27"
+      },
+      {
+        "worktree": "主工作树",
+        "path": "/Users/a1/orca/projects/视频制作/episodes/2026-001-音乐节票价刺客/state.json",
+        "stage": "storyboard",
+        "updated_at": "2026-12-27"
+      }
+    ]
+  }
+}

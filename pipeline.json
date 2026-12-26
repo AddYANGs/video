@@ -1,0 +1,362 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-27",
+  "project": "布怕万一 · 视频制作",
+  "episode": "2026-001-音乐节票价刺客",
+  "current_stage_id": "teaser_30s",
+  "principles": [
+    "阶段严格按顺序推进；人工闸门未通过不得自动进入下一阶段。",
+    "锚点驱动：所有时间从 anchor_table.json / word_timestamps.json 解析，禁止手写秒数。",
+    "锁定文件不可改：script.final.md、audio/final/、claims.json、四张视觉锚点。",
+    "不自动发布、不自动 push；发布前必须人工终审并保留 AI 生成内容标识。",
+    "总控只派活、收集摘要、刷新总控台；业务制作由对应子工作树完成。"
+  ],
+  "stages": [
+    {
+      "id": "topic",
+      "order": 1,
+      "name": "选题",
+      "status": "done",
+      "owners": ["大纲"],
+      "inputs": [
+        "选题想法 / 原始素材",
+        "docs/06-内容与风格系统.md",
+        "docs/08-风险与合规.md"
+      ],
+      "outputs": [
+        "episodes/<episode>/brief.json（选题角度、目标平台/时长、风险）"
+      ],
+      "auto_acceptance": [
+        "brief.json 存在且为合法 JSON",
+        "包含选题角度、目标平台、目标时长、风险与待核事项",
+        "人工闸门 topic 状态为 approved"
+      ],
+      "requires_human": true,
+      "approval_key": "topic",
+      "human_gate": "选题角度与 brief 需用户确认（AGENTS 三道人工闸门之一）",
+      "next": "fact_script"
+    },
+    {
+      "id": "fact_script",
+      "order": 2,
+      "name": "事实与脚本",
+      "status": "done",
+      "owners": ["调研-2", "编剧", "大纲"],
+      "inputs": [
+        "brief.json",
+        "outline.md",
+        "来源快照与检索记录"
+      ],
+      "outputs": [
+        "episodes/<episode>/claims.json（事实台账）",
+        "episodes/<episode>/script.final.md（唯一现行定稿脚本）",
+        "episodes/<episode>/tasks/*.result.md（工位回执）"
+      ],
+      "auto_acceptance": [
+        "claims.json 为合法 JSON、编号唯一、每条含来源 URL/引文/快照",
+        "script.final.md 的每个 [[sN]] 在 claims.json 中有证据映射或标记为评论/固定表述",
+        "定稿脚本句子数量与 anchor_table.json 一致（当前 52 句）",
+        "script.final.md 与 claims.json 的 SHA256 与 audio/final/manifest.json 一致"
+      ],
+      "requires_human": true,
+      "approval_key": "script",
+      "human_gate": "事实台账、脚本、笑点与限定语需用户确认；通过后锁定为 script.final 与 claims",
+      "next": "storyboard_motion"
+    },
+    {
+      "id": "storyboard_motion",
+      "order": 3,
+      "name": "分镜与动效",
+      "status": "done",
+      "owners": ["分镜与动效"],
+      "inputs": [
+        "script.final.md",
+        "claims.json",
+        "audio/final/anchor_table.json",
+        "audio/final/word_timestamps.json",
+        "docs/16-视觉风格锚定与统一规范.md 与四张视觉锚点",
+        "schemas/storyboard.schema.json"
+      ],
+      "outputs": [
+        "storyboard.json（逐句分镜契约）",
+        "storyboard.review.md（逐句评审表）",
+        "component_gaps.md（缺口组件清单与验收条件）",
+        "docs/15-文案效果匹配与30秒小样方案.md",
+        "docs/17-竖屏9x16包装规范.md",
+        "横竖屏概念预览 HTML"
+      ],
+      "auto_acceptance": [
+        "python3 scripts/validate_storyboard.py 通过",
+        "镜头逐句对齐 script.final.md，不增不减、锚点编号一致",
+        "词级触发点可在 word_timestamps.json / anchor_table.json 中解析",
+        "不手写秒数，渲染时间锚点驱动",
+        "视觉仅使用锁定色板、字体白名单与四张视觉锚点，不出现废弃风格",
+        "用户复审确认分镜版本（当前 v6，commit 87bd73b / tag gpt-v6）"
+      ],
+      "requires_human": true,
+      "approval_key": "storyboard_motion",
+      "human_gate": "分镜与动效版本需用户复审确认后再进入小样制作",
+      "next": "asset_visual"
+    },
+    {
+      "id": "asset_visual",
+      "order": 4,
+      "name": "素材与视觉",
+      "status": "in_progress",
+      "owners": ["素材搜集", "视觉设计"],
+      "inputs": [
+        "storyboard.json",
+        "claims.json",
+        "docs/16-视觉风格锚定与统一规范.md 与四张视觉锚点",
+        "docs/23-反面教材与用户反馈记录.md"
+      ],
+      "outputs": [
+        "素材清单与许可台账（外置盘）",
+        "字体清单（OFL 白名单）",
+        "角色档案 v1（2D 手绘平涂 + 墨线）",
+        "视觉风格锚点与视觉复核页"
+      ],
+      "auto_acceptance": [
+        "每个素材记录来源、许可、是否示意，动态影像优先",
+        "字体仅使用 OFL 白名单",
+        "1999 年事故段不使用现场影像",
+        "海报版权按 claims.json 相关待核项复核",
+        "主体素材来自真实图像/插画/建模资产，不用 SVG 几何图元从零画主体"
+      ],
+      "requires_human": false,
+      "approval_key": null,
+      "human_gate": null,
+      "next": "audio_music"
+    },
+    {
+      "id": "audio_music",
+      "order": 5,
+      "name": "配音与音乐",
+      "status": "done",
+      "owners": ["配音制作", "音乐制作"],
+      "inputs": [
+        "script.final.md（第 14 版）",
+        "audio/final/anchor_table.json",
+        "docs/13-混音收尾操作手册.md",
+        "style-bible/music/README.md（频道配乐规范）"
+      ],
+      "outputs": [
+        "episodes/<episode>/audio/final/mix.mp3",
+        "episodes/<episode>/audio/final/mix.wav（外置盘/本地归档，不入库）",
+        "episodes/<episode>/audio/final/manifest.json",
+        "episodes/<episode>/audio/final/anchor_table.json",
+        "episodes/<episode>/audio/final/word_timestamps.json"
+      ],
+      "auto_acceptance": [
+        "audio/final/manifest.json status 为 approved_final",
+        "句数与总时长与 script.final.md、anchor_table.json 一致",
+        "manifest 中锁定文件 SHA256 校验通过",
+        "音效尚未加入，待分镜时间点确认后按许可台账叠加"
+      ],
+      "requires_human": true,
+      "approval_key": "audio",
+      "human_gate": "旁白与混音版本需用户试听确认（第 14 版已 approved）",
+      "next": "teaser_30s"
+    },
+    {
+      "id": "teaser_30s",
+      "order": 6,
+      "name": "30秒小样",
+      "status": "blocked",
+      "owners": ["分镜与动效"],
+      "support_owners": ["素材搜集", "视觉设计", "配音制作", "音乐制作"],
+      "inputs": [
+        "分镜 v6（storyboard.json / anchor_table.json / word_timestamps.json）",
+        "第 14 版定稿混音 audio/final/mix.mp3",
+        "视觉风格锚点、角色档案 v1 与素材/字体清单"
+      ],
+      "outputs": [
+        "横屏 16:9 30 秒小样（含音频）",
+        "竖屏 9:16 包装版 30 秒小样（A/B/C 模板与平台安全区）",
+        "小样验收记录与用户确认结论"
+      ],
+      "auto_acceptance": [
+        "横竖两版均可播放，1080p / 30fps，音频取自第 14 版定稿混音",
+        "时间完全由 anchor_table.json / word_timestamps.json 驱动，不手写秒数",
+        "主体素材为真实插画/图像/建模资产，禁止再用 SVG 几何图元从零画主体",
+        "字幕带显示层无标点，薄荷绿单点高亮，横竖平台安全区通过",
+        "用户人工确认风格方向后，才允许扩展为整片与组件批量实现"
+      ],
+      "requires_human": true,
+      "approval_key": "style_teaser",
+      "human_gate": "风格小样（横屏 16:9 + 竖屏 9:16 包装版）必须经用户人工确认",
+      "notes": "当前阻塞：look-dev v0.1 与 v0.2 均被用户否决；需用户确认素材路线、画面方向，并指定全片 1–2 个 3D 灰白泥塑关键镜头位置（或不指定=全片 2D 线稿）。",
+      "next": "components"
+    },
+    {
+      "id": "components",
+      "order": 7,
+      "name": "组件实现",
+      "status": "pending",
+      "owners": ["分镜与动效"],
+      "inputs": [
+        "component_gaps.md（12 类缺口组件，47 句待验收）",
+        "storyboard.json",
+        "docs/14-动效与效果资产库手册.md",
+        "docs/16-视觉风格锚定与统一规范.md"
+      ],
+      "outputs": [
+        "components/catalog.json（仅登记经人工验收的 approved 组件）",
+        "12 类缺口组件 P0/P1 实现与验收记录",
+        "许可台账更新"
+      ],
+      "auto_acceptance": [
+        "47 句待验收组件全部实现，或经用户批准按退化方案替代",
+        "每个组件通过横竖取景、词级定位、暂停重播一致性",
+        "每秒 8 次几何检查（重叠/出框/遮挡/低对比/小字）通过",
+        "组件登记前经人工验收并写入 components/catalog.json",
+        "只使用已登记 OFL 字体与许可台账内资产"
+      ],
+      "requires_human": true,
+      "approval_key": "components",
+      "human_gate": "新组件与组件库变更需人工验收后登记",
+      "next": "full_production"
+    },
+    {
+      "id": "full_production",
+      "order": 8,
+      "name": "整片制作",
+      "status": "pending",
+      "owners": ["分镜与动效"],
+      "inputs": [
+        "通过验收的组件库与素材",
+        "storyboard.json v6",
+        "audio/final/mix.mp3 与 anchor_table.json",
+        "字幕与来源标注规则"
+      ],
+      "outputs": [
+        "整片渲染工程（代码与元数据，不入库大视频）",
+        "横屏主成片 1920×1080",
+        "竖屏 1080×1920 包装版",
+        "音效层与最终混音（不改第 14 版旁白/配乐定稿）"
+      ],
+      "auto_acceptance": [
+        "52 句镜头全部完成，无遗漏或跳句",
+        "时间轴完全锚点驱动，renderer 无关，不把事实/文案写死进渲染代码",
+        "字幕逐词同步，显示层无标点",
+        "未修改 script.final.md、audio/final/、claims.json、四张视觉锚点"
+      ],
+      "requires_human": false,
+      "approval_key": null,
+      "human_gate": null,
+      "next": "qa"
+    },
+    {
+      "id": "qa",
+      "order": 9,
+      "name": "QA",
+      "status": "pending",
+      "owners": ["分镜与动效"],
+      "inputs": [
+        "整片渲染输出",
+        "storyboard.json / component_gaps.md",
+        "许可台账与发布标注清单"
+      ],
+      "outputs": [
+        "QA 报告（检查项、结果、剩余风险）",
+        "8Hz 几何检查记录、抽帧与声画同步记录"
+      ],
+      "auto_acceptance": [
+        "schema / validator / lint 全部通过",
+        "每秒 8 次几何检查通过（重叠/出框/遮挡/低对比/小字）",
+        "抽帧检查与声画同步校验通过",
+        "竖屏平台安全区与遮挡检查通过",
+        "风格色板/字体/禁用词检查、AI 标识与来源标注齐全"
+      ],
+      "requires_human": false,
+      "approval_key": null,
+      "human_gate": null,
+      "next": "publish"
+    },
+    {
+      "id": "publish",
+      "order": 10,
+      "name": "发布",
+      "status": "pending",
+      "owners": ["总控", "用户"],
+      "inputs": [
+        "QA 通过报告",
+        "横屏与竖屏成片",
+        "封面、标题、简介、标签",
+        "许可台账与 AI 标识"
+      ],
+      "outputs": [
+        "用户人工终审记录",
+        "发布包（成片 + 元数据 + 合规标注）"
+      ],
+      "auto_acceptance": [
+        "用户人工终审明确通过",
+        "必须勾选/标注“含有AI生成内容”",
+        "发布前版权与许可复核完成",
+        "不自动发布、不自动 push"
+      ],
+      "requires_human": true,
+      "approval_key": "publish",
+      "human_gate": "发布终审必须由用户人工确认，禁止自动发布",
+      "next": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "gate_topic",
+      "stage_id": "topic",
+      "type": "human",
+      "approval_key": "topic",
+      "required": true,
+      "description": "选题角度与 brief 人工确认"
+    },
+    {
+      "id": "gate_script",
+      "stage_id": "fact_script",
+      "type": "human",
+      "approval_key": "script",
+      "required": true,
+      "description": "事实台账 + 定稿脚本人工确认（锁定后不得修改）"
+    },
+    {
+      "id": "gate_storyboard",
+      "stage_id": "storyboard_motion",
+      "type": "human",
+      "approval_key": "storyboard_motion",
+      "required": true,
+      "description": "分镜与动效版本人工复审确认"
+    },
+    {
+      "id": "gate_audio",
+      "stage_id": "audio_music",
+      "type": "human",
+      "approval_key": "audio",
+      "required": true,
+      "description": "旁白与混音试听人工确认（第 14 版已通过）"
+    },
+    {
+      "id": "gate_teaser",
+      "stage_id": "teaser_30s",
+      "type": "human",
+      "approval_key": "style_teaser",
+      "required": true,
+      "description": "30 秒风格小样人工确认（横屏 16:9 + 竖屏 9:16 包装版）"
+    },
+    {
+      "id": "gate_components",
+      "stage_id": "components",
+      "type": "human",
+      "approval_key": "components",
+      "required": true,
+      "description": "缺口组件人工验收后登记 components/catalog.json"
+    },
+    {
+      "id": "gate_publish",
+      "stage_id": "publish",
+      "type": "human",
+      "approval_key": "publish",
+      "required": true,
+      "description": "成片发布终审；人工确认并保留 AI 生成内容标识，禁止自动发布"
+    }
+  ]
+}
